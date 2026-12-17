@@ -83,3 +83,15 @@ function loop(){ if(hold>0){hold--;}else{ang+=.55;}
   if(!reduce)requestAnimationFrame(loop);}
 loop();}
 })();
+
+/* mobile menu */
+{const t=document.querySelector('.nav-toggle'),m=document.getElementById('mobileMenu');
+if(t&&m){
+  const links=[...document.querySelectorAll('.nav-links a')].map(a=>`<a class="mm-link${a.classList.contains('on')?' on':''}" href="${a.getAttribute('href')}">${a.textContent}</a>`).join('');
+  m.innerHTML=`<a class="mm-link" href="index.html">Home</a>${links}<div class="mm-cta"><a class="nav-signin" href="signin.html">Sign in</a><a class="btn btn-primary" href="get-started.html#contact">Book an audit</a></div>`;
+  const set=o=>{t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');m.hidden=!o;document.body.classList.toggle('menu-open',o);};
+  t.addEventListener('click',()=>set(m.hidden));
+  m.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);t.focus();}});
+  matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches)set(false);});
+}}

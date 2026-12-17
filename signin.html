@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Sandstorm Ai</title>
+<meta name="claude:search" content="A dark multi-page marketing website for Sandstorm Ai, a revenue system for service-based companies. Pages cover how AI handles researching, writing and scheduling, the human review at every step, results and getting started, with sand particle animation, blueprint sheet labels and charts. Similar to a SaaS landing site.">
+<meta name="description" content="Sign in to the Sandstorm Ai system.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="assets/sandstorm-ai-logo-on-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="signin-page">
+<canvas id="sand" aria-hidden="true"></canvas>
+<header class="si-top">
+  <a class="nav-logo" href="index.html" aria-label="Sandstorm Ai home"><img src="assets/sandstorm-ai-logo-transparent-for-dark.svg" alt="Sandstorm Ai"></a>
+  <a class="si-back" href="index.html">← Back to site</a>
+</header>
+<main class="si-main">
+  <section class="si-card" aria-labelledby="siTitle">
+    <img class="si-mark" src="assets/sandstorm-ai-mark.svg" alt="" width="44" height="44">
+    <div class="si-eyebrow">Sandstorm system</div>
+    <h1 id="siTitle">Sign in</h1>
+    <p class="si-lead">Your loops, engines and approvals are waiting.</p>
+    <form id="signinForm" class="si-form" novalidate>
+      <label for="siEmail">Email</label>
+      <input id="siEmail" type="email" name="email" autocomplete="username" placeholder="you@company.com" required>
+      <div class="si-row"><label for="siPass">Password</label><a class="si-forgot" href="get-started.html#contact">Forgot password?</a></div>
+      <div class="si-pass">
+        <input id="siPass" type="password" name="password" autocomplete="current-password" placeholder="Your password" required minlength="6">
+        <button type="button" class="si-show" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <label class="si-check"><input type="checkbox" name="remember"> Keep me signed in</label>
+      <button class="btn btn-primary si-submit" type="submit">Sign in</button>
+      <p class="si-error" role="alert"></p>
+    </form>
+    <p class="si-foot">New to Sandstorm? <a href="get-started.html#contact">Book an audit</a> to get access.</p>
+    <p class="si-note">Early access preview. The app shows sample data.</p>
+  </section>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/signin.js"></script>
+</body>
+</html>

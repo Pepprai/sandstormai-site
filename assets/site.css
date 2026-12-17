@@ -334,3 +334,53 @@ blockquote{margin:40px 0;padding:6px 0 6px 22px;border-left:3px solid var(--oran
 .art-more{margin-top:80px}
 .art-more h3{font-size:24px;margin-bottom:20px}
 #postView .posts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* ===== NAV ACTIONS + MOBILE MENU ===== */
+.nav-actions{display:flex;align-items:center;gap:14px}
+.nav-signin{font-size:14px;color:var(--text);padding:9px 16px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s,background .2s}
+.nav-signin:hover{border-color:var(--cyan);background:rgba(15,181,214,.08)}
+.nav-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .25s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:absolute;top:var(--nav-h);left:0;right:0;background:var(--ink);border-bottom:1px solid var(--line);padding:10px var(--gutter) 26px;max-height:calc(100vh - var(--nav-h));overflow:auto}
+.mobile-menu[hidden]{display:none}
+.mobile-menu a.mm-link{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-size:20px;color:var(--text);border-bottom:1px solid var(--line)}
+.mobile-menu a.mm-link::after{content:"→";color:var(--muted);font-size:16px}
+.mobile-menu a.mm-link.on{color:var(--orange)}
+.mobile-menu .mm-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.mobile-menu a.mm-link{padding:14px 2px;font-size:19px}
+.mobile-menu .mm-cta a{text-align:center;justify-content:center}
+@media(max-width:980px){.nav-toggle{display:flex}}
+@media(max-width:620px){.nav-book,.nav-signin{display:none}.nav .wrap{gap:12px}}
+body.menu-open{overflow:hidden}
+
+/* ===== SIGN IN ===== */
+.signin-page{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden}
+.signin-page #sand{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.7}
+.si-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px var(--gutter)}
+.si-back{font-size:14px;color:var(--muted)}.si-back:hover{color:var(--text)}
+.si-main{position:relative;z-index:2;flex:1;display:grid;place-items:center;padding:20px var(--gutter) 60px}
+.si-card{width:100%;max-width:420px;background:rgba(20,24,31,.88);backdrop-filter:blur(12px);border:1px solid var(--line-2);border-radius:20px;padding:36px 32px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.si-mark{display:block;margin-bottom:18px}
+.si-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.si-card h1{font-size:32px;margin:0 0 6px;letter-spacing:-.02em}
+.si-lead{color:var(--muted);margin:0 0 24px;font-size:15px}
+.si-form{display:grid;gap:8px}
+.si-form label{font-size:13px;color:var(--muted)}
+.si-form input[type=email],.si-form input[type=password],.si-form input[type=text]{width:100%;background:var(--ink-2);border:1px solid var(--line-2);border-radius:12px;padding:13px 14px;color:var(--text);font-family:var(--sans);font-size:15px;margin-bottom:8px}
+.si-form input:focus{outline:none;border-color:var(--cyan)}
+.si-row{display:flex;justify-content:space-between;align-items:baseline}
+.si-forgot{font-size:13px;color:var(--cyan)}
+.si-pass{position:relative}
+.si-pass input{padding-right:64px!important}
+.si-show{position:absolute;right:8px;top:7px;background:transparent;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;padding:8px;cursor:pointer}
+.si-show:hover{color:var(--text)}
+.si-check{display:flex!important;align-items:center;gap:8px;margin:2px 0 10px}
+.si-check input{accent-color:var(--orange);width:16px;height:16px}
+.si-submit{width:100%;justify-content:center}
+.si-error{min-height:18px;margin:4px 0 0;color:#ff8a65;font-size:13px}
+.si-foot{margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center}.si-foot a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.si-note{margin:14px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:center;opacity:.8}
+.mobile-menu .nav-signin{display:flex!important;align-items:center;justify-content:center;font-size:15px}
