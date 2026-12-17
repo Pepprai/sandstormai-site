@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
 <script>/* preview sign-in gate (not real security) */
 (function(){var k='sandstorm_session';if(!(sessionStorage.getItem(k)||localStorage.getItem(k)))location.replace('../signin.html');})();</script>
-
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sandstorm system | Sandstorm Ai</title>
 <meta name="claude:search" content="A clickable app prototype for the Sandstorm Ai system. It has an approvals inbox for the research, write and schedule loop, Marketing Engine tabs for leads, calls, ads, reviews with listing rotation, Google Business Profile posts and text and email campaigns, Field Engine tabs for schedule, customers, estimates, jobs, invoices and team, a call list for booking, and a connections and rules page. Dark interface with cyan and orange accents, like a SaaS operations dashboard.">
@@ -313,6 +312,38 @@ tr:last-child td{border-bottom:0}
 @media (max-width:980px){.split{grid-template-columns:minmax(0,1fr)}.detail{position:static}.hero{grid-template-columns:minmax(0,1fr)}.eng.m{text-align:left}.core{max-width:170px;margin:0 auto;order:-1}}
 @media (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:12px;gap:10px;border-right:0;border-bottom:1px solid var(--ln)}nav{flex-direction:row;overflow-x:auto;gap:4px}nav .grp,.acct,nav .sub{display:none}nav a{flex:none}.top{position:static}.loop{grid-template-columns:minmax(0,1fr)}.stage{border-right:0;border-bottom:1px solid var(--ln)}.row{grid-template-columns:96px minmax(0,1fr) 70px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+/* calm layer */
+.grid.g4:has(>.kpi){gap:0;grid-template-columns:repeat(auto-fit,minmax(max(170px,25%),1fr));background:var(--p1);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.grid.g4>.kpi{border:0;border-radius:0;box-shadow:-1px 0 0 var(--ln),0 -1px 0 var(--ln);padding:16px 18px}
+.kpi.cy,.kpi.or,.kpi.sd{border-top:0}
+.kpi .v{font-size:28px}
+.kpi .lb{font-size:13px}
+.kpi .d,.kpi .sm{font:13px var(--sans);color:var(--mu)}
+.kpi .d:not(.sm){color:var(--ok)} .kpi .d.dn{color:var(--bad)}
+.card h3 .pill{border:0;padding:0;font:400 12.5px var(--sans);color:var(--dim)}
+.st{background:none!important;padding:0;font:400 13px var(--sans);color:var(--tx);display:inline-flex;align-items:center;gap:7px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.st.ok::before{background:var(--ok)} .st.wa::before{background:var(--or)} .st.bd::before{background:var(--bad)} .st.cy::before{background:var(--cy)} .st.sd::before{background:var(--sd)}
+.st.ok,.st.wa,.st.bd,.st.cy,.st.sd{color:var(--tx)}
+.qi .ic{display:none}.qi{grid-template-columns:minmax(0,1fr) auto}
+.guard span{background:none!important;padding:0;font:13px var(--sans);color:var(--mu)}
+.stage .gate{font-size:12.5px;color:var(--mu)}
+.stage .n em{font-family:var(--sans)}
+.top .pill{font-family:var(--sans)}
+th{color:var(--dim)}
+td{border-bottom-color:rgba(37,44,54,.6)}
+.src small,.fn small{font-size:12.5px}
+.src .roas small{display:block;font:12px var(--sans);color:var(--mu)}
+details.defs summary{cursor:pointer;font-size:13px;color:var(--dim);min-height:32px}
+.view{gap:18px}
+.toast:not(.on){visibility:hidden}
+.mem .stats div{background:none;padding:0}.mem .stats b{font-family:var(--sans);font-size:17px}
+.mem .tags{display:none}
+td .acts{flex-wrap:nowrap}td .btn{min-height:36px;padding:6px 12px;font-size:13px;white-space:nowrap}
+td .btn.go{background:none;color:var(--or);border-color:rgba(224,102,27,.5)}
+td.mono{white-space:nowrap}th.n{font-family:var(--sans)}
+aside.crail{background:none;border:0;padding:0;height:auto;overflow:visible;gap:20px}
+.ev{display:flex;flex-direction:column;justify-content:flex-start}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -359,7 +390,7 @@ tr:last-child td{border-bottom:0}
     <h1 id="title">Overview</h1>
     <label class="search"><input id="q" type="search" placeholder="Search leads, jobs, customers" aria-label="Search"></label>
     <span class="pill live">Synced 6:02 AM</span>
-    <span class="pill">Last 30 days</span>
+    
   </div>
 
   <!-- OVERVIEW -->
@@ -412,28 +443,28 @@ tr:last-child td{border-bottom:0}
     <div class="grid g4" id="opsKpi"></div>
     <h3 class="sec">Marketing</h3>
     <div class="grid g4" id="mkKpi"></div>
-    <div class="card"><h3>Last 6 months<span class="pill">Months in your range are shaded</span></h3>
+    <div class="card"><h3>Last 6 months</h3>
       <div class="legend"><span><i style="background:var(--cy)"></i>Closed revenue</span><span><i class="dash"></i>Spend</span></div>
       <svg id="trend" height="240" style="width:100%;display:block" role="img" aria-label="Closed revenue and spend by month"></svg></div>
     <div class="card"><h3>By source<span class="filters" id="srcSort" style="margin-left:auto"></span></h3>
       <div id="src" class="srcs"></div>
       <p class="why" id="unk" style="margin-top:14px;border-color:var(--or)"></p></div>
-    <div class="card"><h3>Lead funnel<span class="pill">Leads that came in during the range, and how far they got</span></h3>
+    <div class="card"><h3>Lead funnel</h3>
       <div class="funnel" id="funnel"></div></div>
     <div class="grid g2">
-      <div class="card"><h3>Techs<span class="pill">Jobs completed and invoice totals</span></h3>
+      <div class="card"><h3>Techs</h3>
         <div class="scroll"><table class="stack"><thead><tr><th>Tech</th><th class="n">Jobs</th><th class="n">Invoice total</th><th class="n">Avg ticket</th><th>Share</th></tr></thead><tbody id="techTbl"></tbody></table></div></div>
-      <div class="card"><h3>Unbooked leads<span class="pill">90 days, 2+ days old, no job or estimate</span></h3>
+      <div class="card"><h3>Unbooked leads</h3>
         <div class="kpi" style="margin-bottom:8px"><div class="v" id="unbN">18</div></div>
         <div class="queue" id="unb"></div>
         <a href="#calls" class="btn" style="margin-top:12px;display:inline-flex;text-decoration:none;align-items:center">Open the call list</a></div>
     </div>
     <div class="grid g2">
-      <div class="card"><h3>Customers<span class="pill">Click one to see their timeline</span></h3><div class="custs" id="custs"></div></div>
+      <div class="card"><h3>Customers</h3><div class="custs" id="custs"></div></div>
       <div class="card"><h3 id="tlName">Timeline</h3><div class="tl" id="tl"></div></div>
     </div>
-    <div class="card"><h3>Data health<span class="pill">Check before you share numbers</span></h3><div class="grid g4" id="dh"></div></div>
-    <p class="note">Work completed is invoice totals of jobs finished in the range. Collected is payments received, minus refunds. Paid revenue by source counts paid jobs within 12 months of the first lead. Sold is approved estimates. Book rate and lead to paid follow the leads that came in during the range. All numbers here are sample data.</p>
+    <div class="card"><h3>Data health</h3><div class="grid g4" id="dh"></div></div>
+    <details class="defs"><summary>How these numbers are calculated</summary><p class="note">Work completed is invoice totals of jobs finished in the range. Collected is payments received, minus refunds. Paid revenue by source counts paid jobs within 12 months of the first lead. Sold is approved estimates. Book rate and lead to paid follow the leads that came in during the range. All numbers here are sample data.</p></details>
   </section>
 
   <!-- FIELD -->
@@ -461,40 +492,40 @@ tr:last-child td{border-bottom:0}
   </section>
   <section class="view" id="v-mk-ads">
     <div class="grid g4" id="adKpi"></div>
-    <div class="card"><h3>Campaigns<span class="pill">Spend pulled daily</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Campaign</th><th>Platform</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Booked</th><th class="n">Paid revenue</th><th class="n">Return</th><th>Status</th></tr></thead><tbody id="adTable"></tbody></table></div></div>
-    <div class="card"><h3>Fixed budgets</h3><div class="rows" id="fixed"></div><p class="note" style="margin-top:10px">Spend for channels with no ad account comes from the monthly budgets you enter here.</p></div>
+    <div class="card"><h3>Campaigns</h3><div class="scroll"><table class="stack"><thead><tr><th>Campaign</th><th>Platform</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Booked</th><th class="n">Paid revenue</th><th class="n">Return</th><th>Status</th></tr></thead><tbody id="adTable"></tbody></table></div></div>
+    <div class="card"><h3>Fixed budgets</h3><div class="rows" id="fixed"></div></div>
   </section>
   <section class="view" id="v-mk-reviews">
     <div class="bar3"><div class="filters" id="rvRange"><button class="chip" data-r="7">7 days</button><button class="chip on" data-r="30">30 days</button><button class="chip" data-r="90">90 days</button><button class="chip" data-r="365">12 months</button></div></div>
     <div class="grid g4" id="rvKpi"></div>
     <div class="grid g2">
-      <div class="card"><h3>Star ratings<span class="pill">Every tap on the review page</span></h3><div class="rows" id="stars"></div></div>
-      <div class="card"><h3>Sent to each listing<span class="pill">Actual share vs. target</span></h3><div class="rows" id="share"></div></div>
+      <div class="card"><h3>Star ratings</h3><div class="rows" id="stars"></div></div>
+      <div class="card"><h3>Sent to each listing</h3><div class="rows" id="share"></div></div>
     </div>
     <div class="card"><h3>Rotation settings<span class="sum" id="rotSum"></span></h3>
-      <p class="note" style="margin-bottom:8px">Percent of happy reviewers sent to each Google listing. Active percentages must add up to 100.</p>
+      
       <div id="rot"></div>
       <div class="acts" style="margin:14px 0 18px"><button class="btn" id="addL">Add listing</button><button class="btn" id="even">Split evenly</button></div>
       <div class="grid g2">
-        <div><label class="note" for="thr">Send to Google at</label><br><select id="thr"><option>5 stars only</option><option selected>4 stars and up</option><option>3 stars and up</option></select><p class="note" style="margin-top:6px">Lower ratings go to the private feedback form, and the office is alerted.</p></div>
-        <div><label class="note" for="local">Match the customer's own area first: <b id="localV" class="mono" style="color:var(--tx)">60%</b></label><input type="range" id="local" min="0" max="100" value="60" style="width:100%;accent-color:var(--cy);height:32px"><p class="note">This share of reviewers goes to the listing whose cities include theirs, when we know their city. Everyone else follows the percentages.</p></div>
+        <div><label class="note" for="thr">Send to Google at</label><br><select id="thr"><option>5 stars only</option><option selected>4 stars and up</option><option>3 stars and up</option></select></div>
+        <div><label class="note" for="local">Local match first: <b id="localV" class="mono" style="color:var(--tx)">60%</b></label><input type="range" id="local" min="0" max="100" value="60" style="width:100%;accent-color:var(--cy);height:32px"></div>
       </div>
       <div class="acts" style="margin-top:16px"><button class="btn" id="rotUndo">Undo changes</button><button class="btn go" id="rotSave">Save rotation</button></div>
     </div>
     <div class="grid g2">
       <div class="card"><h3>Recent ratings</h3><div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Stars</th><th>Tech</th><th>Went to</th></tr></thead><tbody id="rvRecent"></tbody></table></div></div>
-      <div class="card"><h3>Replies to Google reviews<span class="pill">Drafted, then closed in Loops</span></h3><div class="queue" id="rvReplies"></div></div>
+      <div class="card"><h3>Replies to Google reviews</h3><div class="queue" id="rvReplies"></div></div>
     </div>
   </section>
   <section class="view" id="v-mk-gbp">
     <div class="grid g4" id="gbpKpi"></div>
-    <div class="card"><h3>Posts by listing<span class="pill">Nothing posts without approval</span></h3>
+    <div class="card"><h3>Posts by listing</h3>
       <div class="filters" id="gbpFilt" style="margin-bottom:14px"></div>
       <div class="posts" id="posts"></div></div>
   </section>
   <section class="view" id="v-mk-msg">
     <div class="card"><h3>Text and email campaigns<span class="pill">GoHighLevel</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Campaign</th><th>Channel</th><th>Audience</th><th class="n">Sent</th><th class="n">Replies</th><th class="n">Booked</th><th>On</th></tr></thead><tbody id="msgTable"></tbody></table></div>
-    <p class="note" style="margin-top:10px">Opt-outs, Do Not Market tags and quiet hours are applied before anything sends.</p></div>
+    </div>
   </section>
 
   <!-- FIELD SUB VIEWS -->
@@ -502,7 +533,7 @@ tr:last-child td{border-bottom:0}
     <div class="cal">
       <aside class="crail">
         <div class="mini"><div class="mhd"><strong id="mLabel"></strong><span><button class="ib" id="mPrev" aria-label="Previous month">‹</button><button class="ib" id="mNext" aria-label="Next month">›</button></span></div><div class="mgrid" id="mini"></div></div>
-        <div><h4 class="rh">To be scheduled <span class="pill" id="unsN"></span></h4><div class="queue" id="uns"></div><p class="note" style="margin-top:6px">Drag onto the calendar, or click to pick a time.</p></div>
+        <div><h4 class="rh">To be scheduled <span class="pill" id="unsN"></span></h4><div class="queue" id="uns"></div></div>
         <div><h4 class="rh">Team calendars</h4><div id="teamCal" class="tcal"></div></div>
       </aside>
       <div class="cmain">
@@ -517,7 +548,7 @@ tr:last-child td{border-bottom:0}
     <div class="modal" id="modal" hidden><div class="mbox card" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button class="ib mx" id="mClose" aria-label="Close">✕</button><div id="mBody"></div></div></div>
   </section>
   <section class="view" id="v-fd-customers">
-    <div class="card"><h3>Customers<span class="pill">Housecall Pro, synced to GoHighLevel</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Phone</th><th>City</th><th>First source</th><th class="n">Jobs</th><th class="n">Lifetime value</th><th>Tags</th></tr></thead><tbody id="custTable"></tbody></table></div></div>
+    <div class="card"><h3>Customers</h3><div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Phone</th><th>City</th><th>First source</th><th class="n">Jobs</th><th class="n">Lifetime value</th><th>Tags</th></tr></thead><tbody id="custTable"></tbody></table></div></div>
   </section>
   <section class="view" id="v-fd-estimates">
     <div class="pipe" id="estPipe"></div>
@@ -539,8 +570,8 @@ tr:last-child td{border-bottom:0}
 
   <!-- CALLS -->
   <section class="view" id="v-calls">
-    <div class="card"><h3>Ranked call list<span class="pill">Leads waiting 2 to 90 days, no job or estimate</span></h3>
-      <p class="note" style="margin-bottom:10px">Your team works the list and confirms each booking. Nothing lands on a tech's calendar until a person says yes.</p>
+    <div class="card"><h3>Ranked call list</h3>
+      
       <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Lead</th><th>Phone</th><th>Channel</th><th class="n">Waiting</th><th>Reason ranked</th><th>Booking</th></tr></thead><tbody id="callTable"></tbody></table></div></div>
   </section>
 
@@ -636,7 +667,7 @@ const logs=[['9:41','You','approved the Local Services report numbers'],['9:12',
 const open=s=>items.filter(i=>i.s===s&&!state[i.id]).length;
 const pending=()=>items.filter(i=>!state[i.id]).length;
 
-function stagesHTML(clickable){return STAGES.map(s=>{const n=open(s.k);return `<button class="stage ${clickable&&s.k===stage?'on':''}" data-s="${s.k}"><span class="n">${s.name}<em class="${n?'':'z'}">${n?n+' open':'All closed'}</em></span><p>${s.d}</p><span class="gate">◆ ${s.gate}</span></button>`}).join('')}
+function stagesHTML(clickable){return STAGES.map(s=>{const n=open(s.k);return `<button class="stage ${clickable&&s.k===stage?'on':''}" data-s="${s.k}"><span class="n">${s.name}<em class="${n?'':'z'}">${n?n+' open':'All closed'}</em></span><span class="gate">${s.gate}</span></button>`}).join('')}
 
 function renderQueue(){
   const list=items.filter(i=>i.s===stage&&(filt==='all'||(filt==='open')===!state[i.id]));
@@ -701,7 +732,7 @@ $('#wbTable').innerHTML=[['Dana Whitfield','Paid','Luis C.',1840,'Customer'],['B
 /* Calls */
 const CALLS=[['Ray Okafor','(555) 188-2047','Meta',2,'New lead, asked about pricing'],['Tasha Green','(555) 640-1193','Google Ads search',6,'Asked for a quote, never booked'],['Hector Vance','(555) 722-5310','Google Local Services',9,'Estimate $11,800, no reply'],['Mia Torres','(555) 903-4471','Google Business Profile',12,'Missed call, no callback'],['Ivy Cole','(555) 266-0835','Mailers',14,'Estimate $2,240, opened twice'],['Nate Brooks','(555) 419-7726','Referral',31,'Past customer, maintenance due'],['Elena Shaw','(555) 534-6018','SEO, website',47,'Form, chose "next month"'],['Paul Ng','(555) 871-3392','TV',88,'Called twice, no booking']];
 const booked={};
-function renderCalls(){$('#callTable').innerHTML=CALLS.map((c,i)=>`<tr><td class="mono">${i+1}</td><td>${esc(c[0])}</td><td class="mono">${c[1]}</td><td>${esc(c[2])}</td><td class="n">${c[3]}d</td><td>${esc(c[4])}</td><td>${booked[i]?`<span class="st ok">${booked[i]}</span>`:`<div class="acts"><button class="btn go" data-b="${i}">Confirm booking</button><button class="btn" data-n="${i}">No answer</button></div>`}</td></tr>`).join('')}
+function renderCalls(){$('#callTable').innerHTML=CALLS.map((c,i)=>`<tr><td class="mono">${i+1}</td><td>${esc(c[0])}</td><td class="mono">${c[1]}</td><td>${esc(c[2])}</td><td class="n">${c[3]}d</td><td>${esc(c[4])}</td><td>${booked[i]?`<span class="st ok">${booked[i]}</span>`:`<div class="acts"><button class="btn go" data-b="${i}">Book</button><button class="btn" data-n="${i}">No answer</button></div>`}</td></tr>`).join('')}
 renderCalls();
 $('#callTable').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.b??b.dataset.n);booked[i]=b.dataset.b!==undefined?'Booked by you':'Try again tomorrow';toast(CALLS[i][0]+': '+booked[i].toLowerCase());renderCalls()});
 
@@ -714,7 +745,8 @@ $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=e.targe
 
 /* Shared helpers for sub views */
 const tbl=(sel,rows)=>{$(sel).innerHTML=rows.join('')};
-const kpis=(sel,arr,c='cy')=>{$(sel).innerHTML=arr.map(k=>`<div class="card kpi ${c}"><div class="lb">${k[0]}</div><div class="v">${k[1]}</div>${k[2]?`<div class="d ${k[3]?'dn':''}">${k[2]}</div>`:''}</div>`).join('')};
+const sub=t=>{t=String(t||'');const m=t.match(/^([+−-])\s*(.*)$/);if(m)return (m[1]==='+'?'▲ ':'▼ ')+m[2].replace(/ pts?$/,' pts');return t.length<=16?t:''};
+const kpis=(sel,arr,c='cy')=>{$(sel).innerHTML=arr.map(k=>{const d=sub(k[2]);return `<div class="card kpi"><div class="lb">${k[0].replace(/, 30 days$/,'')}</div><div class="v">${k[1]}</div>${d?`<div class="d ${/^[▲▼]/.test(d)?(k[3]?'dn':''):'sm'}">${d}</div>`:''}</div>`}).join('')};
 const chips=(sel,list,cb)=>{let cur=list[0];const draw=()=>{$(sel).innerHTML=list.map(x=>`<button class="chip ${x===cur?'on':''}" data-c="${esc(x)}">${esc(x)}</button>`).join('')};draw();$(sel).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;draw();cb(cur)});cb(cur)};
 const goLoop=id=>{const i=items.find(x=>x.id===id);stage=i.s;sel=id;filt='all';document.querySelectorAll('#lpFilt .chip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all'));location.hash='loop'};
 
@@ -723,7 +755,7 @@ const LF=[['Tasha Green','Google Ads search','Call, 4m','Today 9:12','Customer #
 chips('#leadFilt',['All','Booked','Needs attention','New'],f=>tbl('#leadsFull',LF.filter(l=>f==='All'||(f==='Booked'?l[6]==='ok':f==='New'?l[6]==='cy':['wa','bd'].includes(l[6]))).map(l=>`<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td><td>${esc(l[4])}</td><td><span class="st ${l[6]}">${esc(l[5])}</span></td></tr>`)));
 
 /* Calls and tracking */
-kpis('#callKpi',[['Calls, 30 days','284','+11%'],['Answered','84%','−2 pts',1],['Booked from calls','117','+9%'],['Missed, no callback','6','Added to call list']]);
+kpis('#callKpi',[['Calls, 30 days','284','+11%'],['Answered','84%','−2 pts',1],['Booked from calls','117','+9%'],['Missed calls','6']]);
 const TN=[['(555) 014-2290','Main line, website',92,81,38,'ok','Mapped'],['(555) 201-0001','Google Local Services',58,51,31,'ok','Mapped'],['(555) 201-0002','Google Ads search',61,52,24,'ok','Mapped'],['(555) 201-0003','Google Business Profile',33,26,12,'ok','Mapped'],['(555) 201-0004','Meta',14,11,5,'ok','Mapped'],['(555) 201-0005','TV, local morning spot',12,9,4,'ok','Mapped'],['(555) 310-0092','Not assigned',14,9,3,'wa','Unmapped']];
 tbl('#tnTable',TN.map(t=>`<tr><td class="mono">${t[0]}</td><td>${esc(t[1])}</td><td class="n">${t[2]}</td><td class="n">${t[3]}</td><td class="n">${t[4]}</td><td><span class="st ${t[5]}">${t[6]}</span></td></tr>`));
 tbl('#rcTable',[['9:12 AM','Tasha Green','Google Ads search','4:02','Booked'],['8:51 AM','(555) 448-1290','Main line','0:00','Missed, callback task made'],['8:33 AM','Unknown','(555) 310-0092','1:14','Asked for a quote'],['8:05 AM','Linda Park','Google Local Services','2:20','Estimate question']].map(c=>`<tr><td class="mono">${c[0]}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td class="n">${c[3]}</td><td>${esc(c[4])}</td></tr>`));
@@ -739,11 +771,11 @@ const RV={7:[21,4.7,19,2],30:[92,4.6,82,10],90:[268,4.6,239,29],365:[1040,4.6,92
 const STARS={5:75/92,4:7/92,3:4/92,2:2/92,1:4/92};
 let listings=[{n:'Summit Comfort, Mesa',c:'Mesa, Gilbert',p:40,a:43},{n:'Summit Comfort, Chandler',c:'Chandler, Tempe',p:35,a:33},{n:'Summit Comfort, Scottsdale',c:'Scottsdale, Fountain Hills',p:25,a:24}];
 let saved=JSON.stringify(listings);
-function drawReviews(r){const d=RV[r];kpis('#rvKpi',[['Star taps',d[0].toLocaleString()],['Average rating',d[1].toFixed(1)],['Sent to Google',d[2].toLocaleString()],['Low ratings caught',d[3],'Went to the private feedback form']],'cy');
+function drawReviews(r){const d=RV[r];kpis('#rvKpi',[['Star taps',d[0].toLocaleString()],['Average rating',d[1].toFixed(1)],['Sent to Google',d[2].toLocaleString()],['Low ratings caught',d[3]]],'cy');
   $('#stars').innerHTML=[5,4,3,2,1].map(k=>`<div class="row"><span>${k} star${k>1?'s':''}</span><div class="bar${k<4?' o':''}"><i style="width:${STARS[k]*100}%"></i></div><span class="n">${Math.round(d[0]*STARS[k])}</span></div>`).join('')}
 function drawRot(){const tot=listings.reduce((a,l)=>a+l.p,0);
   $('#rot').innerHTML=listings.map((l,i)=>`<div class="rot"><span>${esc(l.n)}<small>Cities: ${esc(l.c)}</small></span><input type="range" min="0" max="100" value="${l.p}" data-i="${i}" aria-label="Share for ${esc(l.n)}"><div class="tgt" title="Actual ${l.a}%, target ${l.p}%"><i style="width:${l.a}%"></i><b style="left:${l.p}%"></b></div><span class="pct">${l.p}%</span></div>`).join('');
-  $('#share').innerHTML=listings.map(l=>`<div class="row"><span>${esc(l.n.replace('Summit Comfort, ',''))}</span><div class="tgt"><i style="width:${l.a}%"></i><b style="left:${l.p}%"></b></div><span class="n">${l.a}% / ${l.p}%</span></div>`).join('')+'<p class="note">Bar is actual share. The sand line is your target.</p>';
+  $('#share').innerHTML=listings.map(l=>`<div class="row"><span>${esc(l.n.replace('Summit Comfort, ',''))}</span><div class="tgt"><i style="width:${l.a}%"></i><b style="left:${l.p}%"></b></div><span class="n">${l.a}% / ${l.p}%</span></div>`).join('');
   $('#rotSum').textContent='Total '+tot+'%';$('#rotSum').className='sum '+(tot===100?'good':'bad')}
 chips('#rvRange',['30 days','7 days','90 days','12 months'],c=>drawReviews({'7 days':7,'30 days':30,'90 days':90,'12 months':365}[c]));
 drawRot();
@@ -880,15 +912,15 @@ const JF=[['#4412','Dana Whitfield','Follow-up visit','Luis C.','Dec 15',0,'Goog
 chips('#jobFilt',['All','Scheduled','In progress','Completed','Canceled'],f=>tbl('#jobsFull',JF.filter(j=>f==='All'||j[7]===f).map(j=>`<tr><td class="mono">${j[0]}</td><td>${esc(j[1])}</td><td>${esc(j[2])}</td><td>${j[3]}</td><td>${j[4]}</td><td class="n">${j[5]?money(j[5]):'—'}</td><td>${esc(j[6])}</td><td><span class="st ${j[8]}">${j[7]}</span></td></tr>`)));
 
 /* Invoices */
-kpis('#invKpi',[['Collected, 30 days','$221,000','129 payments'],['Open','$18,940','11 invoices'],['Overdue 30+ days','$3,210','3 invoices',1],['Average days to pay','4.2','−0.8 days']],'or');
+kpis('#invKpi',[['Collected, 30 days','$221,000','129 payments'],['Open','$18,940','11 invoices'],['Overdue','$3,210','3 invoices'],['Days to pay','4.2','−0.8']],'or');
 tbl('#invTable',[['INV-9012','Dana Whitfield','#4412',1840,'Dec 12','Paid','ok'],['INV-9018','Ben Ashby','#4415',620,'Dec 22','Open','sd'],['INV-9001','Priya Raman','#4398',189,'Dec 14','Paid','ok'],['INV-8874','Gina Hart','#4371',1260,'Nov 9','Overdue','bd'],['INV-9020','Carla Ruiz','#4418',4650,'Deposit, Dec 8','Paid','ok']].map(v=>`<tr><td class="mono">${v[0]}</td><td>${esc(v[1])}</td><td class="mono">${v[2]}</td><td class="n">${money(v[3])}</td><td>${v[4]}</td><td><span class="st ${v[6]}">${v[5]}</span></td></tr>`));
 
 /* Team */
 const TEAM=[['Luis Carrillo','Field tech','HVAC lead','Clocked in, on a job','ok',['HVAC','Installs','Mesa','Gilbert'],[46,'$1,550','4.9'],0],['Dee Park','Field tech','HVAC tech','Clocked in, driving','cy',['HVAC','Chandler','Tempe'],[41,'$761','4.6'],0],['Andre Shaw','Field tech','Plumbing','Clocked in','ok',['Plumbing','Water heaters'],[40,'$715','4.8'],0],['Rosa Vega','Field tech','Install crew lead','Clocked in, on a job','ok',['Installs','Ductwork'],[12,'$8,033','5.0'],0],['Jess Ortiz','CSR','Books calls, works call list','Online','ok',['Call list','Bookings'],[61,'48%','—'],1],['Marco Diaz','CSR','Books calls','Time off today','wa',['Call list'],[44,'41%','—'],1],['Karen Liu','Office','Office manager, approves messages','Online','ok',['Approvals','Invoices'],[23,'—','—'],1]];
-chips('#teamFilt',['Everyone','Field techs','Office and CSRs'],f=>{$('#team').innerHTML=TEAM.filter(m=>f==='Everyone'||(f==='Field techs')===!m[7]).map(m=>`<div class="mem"><div class="hd"><span class="av ${m[7]?'c':''}">${m[0].split(' ').map(x=>x[0]).join('')}</span><div><h4>${esc(m[0])}</h4><span class="note">${esc(m[2])}</span></div></div><span class="st ${m[4]}" style="align-self:flex-start">${m[3]}</span><div class="stats">${(m[7]?[['Booked',m[6][0]],['Close rate',m[6][1]],['Approvals',m[6][2]]]:[['Jobs, 30d',m[6][0]],['Avg ticket',m[6][1]],['Rating',m[6][2]]]).map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div><div class="tags">${m[5].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')});
+chips('#teamFilt',['Everyone','Field techs','Office and CSRs'],f=>{$('#team').innerHTML=TEAM.filter(m=>f==='Everyone'||(f==='Field techs')===!m[7]).map(m=>`<div class="mem"><div class="hd"><span class="av ${m[7]?'c':''}">${m[0].split(' ').map(x=>x[0]).join('')}</span><div><h4>${esc(m[0])}</h4><span class="note">${esc(m[2])}</span></div></div><span class="st ${m[4]}" style="align-self:flex-start">${m[3]}</span><div class="stats">${(m[7]?[['Booked',m[6][0]],['Close',m[6][1]],['Approvals',m[6][2]]]:[['Jobs',m[6][0]],['Ticket',m[6][1]],['Rating',m[6][2]]]).map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div><div class="tags">${m[5].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')});
 $('#addMem').onclick=()=>toast('In the live app this opens an invite form');
 const PERM=[['See all jobs and customers',1,1,1,0],['See own jobs only',1,1,1,1],['Edit prices and invoices',1,1,0,0],['Close loops (approve messages)',1,1,0,0],['Confirm bookings',1,1,1,0],['See revenue and reports',1,1,0,0],['Clock in and out, GPS on jobs',0,0,0,1]];
-$('#perm').innerHTML=PERM.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(v=>`<td>${v?'<span class="st ok">Yes</span>':'<span class="note">No</span>'}</td>`).join('')}</tr>`).join('');
+$('#perm').innerHTML=PERM.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(v=>`<td>${v?'<span style="color:var(--ok)">✓</span>':'<span class="note">–</span>'}</td>`).join('')}</tr>`).join('');
 
 /* Marketing overview, modeled on the ROI dashboard */
 const RANGES={'Today':[1/30,'Dec 15, 2026 · 1 day'],'Yesterday':[1/30,'Dec 14, 2026 · 1 day'],'Last 7 days':[7/30,'Dec 8 – Dec 14, 2026 · 7 days'],'Last 30 days':[1,'Nov 15 – Dec 14, 2026 · 30 days'],'This month':[15/30,'Dec 1 – Dec 15, 2026 · 15 days'],'Last month':[.94,'Nov 1 – Nov 30, 2026 · 30 days'],'Last 90 days':[2.8,'Sep 16 – Dec 14, 2026 · 90 days'],'Year to date':[10.4,'Jan 1 – Dec 15, 2026 · 349 days'],'Last 12 months':[11,'Dec 15, 2025 – Dec 14, 2026 · 365 days'],'Custom':[1,'']};
@@ -902,20 +934,20 @@ function drawMk(){
   const tot=SRC.reduce((a,s)=>a+s[3],0),spend=SRC.reduce((a,s)=>a+s[5],0),leads=SRC.reduce((a,s)=>a+s[1],0)+UNK[0],newC=SRC.reduce((a,s)=>a+s[2],0)+UNK[1];
   $('#mkSub').textContent=(r==='Custom'?$('#mkFrom').value+' to '+$('#mkTo').value:RANGES[r][1])+' · '+k(leads)+' leads · '+k(129)+' paid jobs';
   kpis('#opsKpi',[['Jobs booked',k(168),'jobs created · '+money(k(312400))+' priced so far'],['Work completed',money(k(228900)),k(141)+' jobs completed by techs'],['Collected',money(k(221000)),k(129)+' payments'],['Average ticket','$1,623','Per completed job']],'or');
-  kpis('#mkKpi',[['Ad spend',money(k(spend)),'Google, Meta and fixed budgets'],['Paid revenue by source',money(k(tot)),money(k(tot*.66))+' new · '+money(k(tot*.34))+' repeat'],['Return on spend',(tot/spend).toFixed(1)+'x','Closed revenue ÷ spend'],['Cost per new customer',money(Math.round(spend/newC)),k(newC)+' new customers'],['Estimated',money(k(246300)),k(112)+' estimates sent'],['Sold',money(k(121800)),k(39)+' estimates approved · 35% of sent'],['Book rate','39%',k(163)+' of '+k(leads)+' leads booked · '+k(61)+' lost'],['Lead to paid','9 days','27% of leads paid so far']],'cy');
+  kpis('#mkKpi',[['Ad spend',money(k(spend)),'Google, Meta and fixed budgets'],['Paid revenue',money(k(tot)),money(k(tot*.66))+' new · '+money(k(tot*.34))+' repeat'],['Return on spend',(tot/spend).toFixed(1)+'x','Closed revenue ÷ spend'],['Cost per customer',money(Math.round(spend/newC)),k(newC)+' new customers'],['Estimated',money(k(246300)),k(112)+' estimates sent'],['Sold',money(k(121800)),k(39)+' estimates approved · 35% of sent'],['Book rate','39%',k(163)+' of '+k(leads)+' leads booked · '+k(61)+' lost'],['Lead to paid','9 days','27% of leads paid so far']],'cy');
   document.querySelectorAll('#opsKpi .d,#mkKpi .d').forEach(d=>d.className='sm');
   drawSrc();drawFunnel();drawTech();drawTrend();
 }
 function drawSrc(){
   const idx={Closed:3,Sold:4,Spend:5}[srcBy];const rows=[...SRC].sort((a,b)=>b[idx]-a[idx]);const mx=Math.max(...rows.map(s=>s[idx]),1);
-  $('#src').innerHTML=rows.map(s=>`<div class="src"><span>${esc(s[0])}<small>${k(s[1])} leads · ${k(s[2])} new customers · ${money(k(s[3]))} closed · ${money(k(s[4]))} sold · ${money(k(s[5]))} spend</small></span><div class="bar${srcBy==='Spend'?' o':''}"><i style="width:${s[idx]/mx*100}%"></i></div><span class="roas">${s[5]?(s[3]/s[5]).toFixed(1)+'x':'—'}<small> return</small></span></div>`).join('');
+  $('#src').innerHTML=rows.map(s=>`<div class="src"><span>${esc(s[0])}<small>${k(s[1])} leads · ${k(s[2])} new</small></span><div class="bar${srcBy==='Spend'?' o':''}"><i style="width:${s[idx]/mx*100}%"></i></div><span class="roas">${money(k(s[idx]))}<small>${s[5]?(s[3]/s[5]).toFixed(1)+'x return':'No spend'}</small></span></div>`).join('');
   const tot=SRC.reduce((a,s)=>a+s[3],0)+UNK[2];
-  $('#unk').innerHTML=`<b>${money(k(UNK[2]))} (${Math.round(UNK[2]/tot*100)}%) of revenue came from customers with no tracked source.</b> Usually phone calls without call tracking, or a blank lead source in Housecall Pro. These go to the Research queue for an analyst to check.`;
+  $('#unk').innerHTML=`<b>${money(k(UNK[2]))} (${Math.round(UNK[2]/tot*100)}%) has no tracked source.</b> Sent to Research for review.`;
 }
 chips('#srcSort',['Closed','Sold','Spend'],c=>{srcBy=c;if($('#mkRange'))drawSrc()});
 function drawFunnel(){
   const F=[['Google Ads search',96,38,27,24,2,31],['Meta',74,14,10,9,4,40],['Google Local Services',58,31,26,25,1,9],['Google Business Profile',44,21,17,16,1,6],['SEO, website',38,15,11,10,3,12],['TV',27,6,5,5,5,14],['Referral',22,13,10,9,1,3]];
-  $('#funnel').innerHTML=F.map(f=>`<div class="fn"><span>${esc(f[0])}<small>Books in ~${f[5]} day${f[5]>1?'s':''} · ${k(f[6])} lost</small></span><div class="steps">${[['leads',f[1]],['booked',f[2]],['sold',f[3]],['paid',f[4]]].map((s,i)=>`<div><b>${k(s[1])}</b><span>${s[0]}${i?' · '+Math.round(s[1]/f[1]*100)+'%':''}</span><i style="width:${s[1]/f[1]*100}%"></i></div>`).join('')}</div></div>`).join('');
+  $('#funnel').innerHTML=F.map(f=>`<div class="fn"><span>${esc(f[0])}<small>~${f[5]}d to book</small></span><div class="steps">${[['leads',f[1]],['booked',f[2]],['sold',f[3]],['paid',f[4]]].map((s,i)=>`<div><b>${k(s[1])}</b><span>${s[0]}${i?' · '+Math.round(s[1]/f[1]*100)+'%':''}</span><i style="width:${s[1]/f[1]*100}%"></i></div>`).join('')}</div></div>`).join('');
 }
 function drawTech(){
   const T=[['Rosa Vega',12,96400],['Luis Carrillo',46,71300],['Dee Park',41,31200],['Andre Shaw',40,28600],['Unassigned',2,1400]];const tot=T.reduce((a,t)=>a+t[2],0);
@@ -935,12 +967,12 @@ function drawTrend(){
 const trendRO=new ResizeObserver(drawTrend);trendRO.observe($('#trend'));
 $('#mkRange').addEventListener('change',drawMk);
 ['#mkFrom','#mkTo'].forEach(s=>$(s).addEventListener('change',()=>{$('#mkRange').value='Custom';drawMk()}));
-$('#unb').innerHTML=[['Hector Vance','Google Local Services','9 days'],['Mia Torres','Google Business Profile','12 days'],['Ivy Cole','Mailers','14 days'],['Elena Shaw','SEO, website','47 days']].map(u=>`<div class="qi" style="grid-template-columns:minmax(0,1fr) auto"><span><h4>${esc(u[0])}</h4><p>${esc(u[1])} · in Housecall Pro</p></span><span class="age">${u[2]}</span></div>`).join('');
+$('#unb').innerHTML=[['Hector Vance','Google Local Services','9 days'],['Mia Torres','Google Business Profile','12 days'],['Ivy Cole','Mailers','14 days'],['Elena Shaw','SEO, website','47 days']].map(u=>`<div class="qi" style="grid-template-columns:minmax(0,1fr) auto"><span><h4>${esc(u[0])}</h4><p>${esc(u[1])}</p></span><span class="age">${u[2]}</span></div>`).join('');
 const CU=[['Jody Rhodes','Google Local Services',3,23400,'Repeat',[['Mar 2','Call from Local Services ad, 5m','m'],['Mar 3','Estimate sent, $18,900','f'],['Mar 9','Estimate approved','f'],['Mar 21','Install completed, Rosa V.','f'],['Mar 24','Paid $18,900','p'],['Jun 10','Water heater replaced, paid $4,315','p'],['Oct 30','Maintenance visit, paid $185','p']]],['Carla Ruiz','Google Ads search',1,4650,'New',[['Dec 1','Clicked "furnace replacement" ad','m'],['Dec 1','Form filled, matched by email','m'],['Dec 3','Estimate E-2198 sent','f'],['Dec 8','Approved, best option, $9,300. Deposit paid $4,650','p'],['Dec 15','Install in progress','f']]],['Dana Whitfield','Google Local Services',3,4210,'Repeat',[['Jun 2025','Maintenance visit, paid $1,180','p'],['Nov 1','Call, 3m 12s','m'],['Nov 4','AC repair, paid $1,190','p'],['Dec 11','Follow-up visit','f'],['Dec 12','Paid $1,840','p']]],['Priya Raman','Referral',5,6840,'Repeat',[['2024','Referred by a neighbor','m'],['Dec 14','AC tune-up, Luis C., paid $189','p'],['Dec 15','Review request drafted, open loop','m']]],['Ben Ashby','Google Business Profile',1,620,'New',[['Dec 13','Chat from Google profile','m'],['Dec 15','AC diagnostic, Dee P.','f'],['Dec 15','Invoiced $620','f']]],['Owen Bright','Meta',0,0,'',[['Dec 9','Meta form, winter tune-up offer','m'],['Dec 10','Water heater install booked','f'],['Dec 15','Canceled by customer','f'],['Dec 15','Reschedule text drafted','m']]]];
-function drawCust(sel){$('#custs').innerHTML=CU.map((c,i)=>`<button class="cu ${i===sel?'on':''}" data-i="${i}"><span>${esc(c[0])} ${c[4]?`<span class="st ${c[4]==='New'?'cy':'sd'}">${c[4]}</span>`:''}<small>${esc(c[1])} · ${c[2]} job${c[2]===1?'':'s'}</small></span><b>${money(c[3])}<small>lifetime</small></b></button>`).join('');
+function drawCust(sel){$('#custs').innerHTML=CU.map((c,i)=>`<button class="cu ${i===sel?'on':''}" data-i="${i}"><span>${esc(c[0])} ${c[4]?`<span class="st ${c[4]==='New'?'cy':'sd'}">${c[4]}</span>`:''}<small>${esc(c[1])} · ${c[2]} job${c[2]===1?'':'s'}</small></span><b>${money(c[3])}</b></button>`).join('');
   const c=CU[sel];$('#tlName').textContent=c[0]+', timeline';$('#tl').innerHTML=c[5].map(e=>`<div class="${e[2]}"><time>${e[0]}</time>${esc(e[1])}</div>`).join('')}
 drawCust(0);$('#custs').addEventListener('click',e=>{const b=e.target.closest('.cu');if(b)drawCust(+b.dataset.i)});
-$('#dh').innerHTML=[['Housecall Pro events','10,412','Last one 6:04 AM','ok'],['Leads with a known source','99%','412 of 415','ok'],['Customers matched to a lead','71%','By ID, phone or email','sd'],['Paid jobs','129','Of 168 jobs recorded','ok'],['Ad spend','412 rows','Google and Meta, synced 6:02 AM','ok'],['Unmapped tracking numbers','1','(555) 310-0092','wa']].map(h=>`<div class="card kpi"><div class="lb">${h[0]}</div><div class="v" style="font-size:24px">${h[1]}</div><div class="sm"><span class="st ${h[3]}">${h[2]}</span></div></div>`).join('');
+$('#dh').className='health';$('#dh').innerHTML=[['Housecall Pro events','10,412','Last one 6:04 AM','ok'],['Leads with a known source','99%','412 of 415','ok'],['Customers matched to a lead','71%','By ID, phone or email','sd'],['Paid jobs','129','Of 168 jobs recorded','ok'],['Ad spend','412 rows','Google and Meta, synced 6:02 AM','ok'],['Unmapped tracking numbers','1','(555) 310-0092','wa']].map(h=>`<div><span>${h[0]}</span><span class="st ${h[3]}">${h[1]}</span></div>`).join('');
 drawMk();
 
 /* Collapsible engine groups */
