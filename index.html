@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandstorm Ai | The system does the work. People make the call.</title>
+<meta name="claude:search" content="A dark multi-page marketing website for Sandstorm Ai, a revenue system for service-based companies. Pages cover how AI handles researching, writing and scheduling, the human review at every step, results and getting started, with sand particle animation, blueprint sheet labels and charts. Similar to a SaaS landing site.">
+<meta name="description" content="Sandstorm Ai researches, writes and schedules for service-based companies, with a human reviewing every step.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="assets/sandstorm-ai-logo-on-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="index.html" aria-label="Sandstorm Ai home"><img src="assets/sandstorm-ai-logo-transparent-for-dark.svg" alt="Sandstorm Ai"></a>
+    <nav class="nav-links" aria-label="Main"><a href="how-it-works.html">How it works</a><a href="human-review.html">Human review</a><a href="results.html">Results</a><a href="blog.html">Blog</a><a href="get-started.html">Get started</a></nav>
+    <a class="btn btn-primary" href="get-started.html#contact">Book an audit</a>
+  </div>
+</header>
+<main>
+<!-- HERO -->
+<section class="hero hero-full" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <canvas id="sand"></canvas>
+    <img class="hero-mark" src="assets/sandstorm-ai-mark.svg" alt="">
+    <div class="hero-shade"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+    <div class="eyebrow">Sandstorm Ai · Service-based companies, rebuilt for the AI era</div>
+    <h1>The World's First <span class="o">AI Operating System</span> for Service Businesses</h1>
+    <p class="hero-sub">AI can carry the busywork now. So what should your people be doing?</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="get-started.html#contact">Book a revenue audit</a>
+      <a class="link-arrow" href="how-it-works.html#loop">See the loop</a>
+    </div>
+    <div class="hero-tagline">Zero blind spots · Full human control</div>
+  </div>
+    <div class="hero-side" aria-hidden="true">
+      <div class="console">
+        <div class="console-head"><span>Sandstorm loop</span><span class="live">Live</span></div>
+        <div class="console-rows" id="consoleRows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERA / BIG PICTURE -->
+<section class="sheet" id="era">
+  <div class="wrap split">
+    <div class="stack reveal">
+      <div class="eyebrow">Something big is happening</div>
+      <h2>The cost of busywork is collapsing.</h2>
+      <p class="lead">Every few months, AI gets better at the tasks that fill an office: digging through data, writing the message, booking the next step. Most business owners hear that and feel nervous. We think it calls for a better question.</p>
+    </div>
+    <div class="panel reveal" id="eraChart">
+      <div class="panel-top"><span>Cost of the busywork vs.<br>value of human judgment</span><span>System runs<div class="big o">24/7</div></span></div>
+      <svg class="chart" viewBox="0 0 560 300" width="100%">
+        <defs>
+          <linearGradient id="gO" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E0661B" stop-opacity=".3"/><stop offset="1" stop-color="#E0661B" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g stroke="#252C36"><line x1="30" y1="40" x2="540" y2="40"/><line x1="30" y1="110" x2="540" y2="110"/><line x1="30" y1="180" x2="540" y2="180"/><line x1="30" y1="250" x2="540" y2="250"/></g>
+        <path class="pop" style="transform:none" d="M40 50 C 150 60, 210 150, 290 196 S 450 240, 530 244 L530 250 L40 250Z" fill="url(#gO)"/>
+        <path class="draw" style="--len:620" d="M40 50 C 150 60, 210 150, 290 196 S 450 240, 530 244" fill="none" stroke="#E0661B" stroke-width="2.5" filter="url(#glow)"/>
+        <path class="draw" style="--len:620" d="M40 230 C 180 226, 300 170, 400 110 S 500 64, 530 58" fill="none" stroke="#0FB5D6" stroke-width="2" stroke-dasharray="5 6"/>
+        <g filter="url(#glow)" fill="#E0661B"><circle class="pop" cx="150" cy="70" r="5"/><circle class="pop" cx="290" cy="196" r="5"/><circle class="pop" cx="440" cy="236" r="5"/></g>
+        <text x="160" y="64" style="fill:#F5F7FA">Researching</text><text x="300" y="190" style="fill:#F5F7FA">Writing</text><text x="410" y="226" style="fill:#F5F7FA">Scheduling</text>
+        <text x="455" y="50" style="fill:#0FB5D6">Judgment</text>
+        <text x="40" y="276">Yesterday</text><text x="530" y="276" text-anchor="end">Today</text>
+      </svg>
+      <div class="legend"><span><i style="background:#E0661B"></i>Cost of busywork</span><span><i style="background:repeating-linear-gradient(90deg,#0FB5D6 0 5px,transparent 5px 9px)"></i>Value of human judgment</span></div>
+      <div class="caption">Illustrative. The trend, not a measurement.</div>
+    </div>
+  </div>
+  <div class="sheet-tag"><span>Sheet</span><span>S-000</span><span>Title</span><span>The shift</span></div>
+</section>
+
+<!-- ONE APP -->
+<section class="os-band" id="one-app">
+  <div class="wrap reveal">
+    <div class="os-head">
+      <div class="eyebrow c">One app. Everything that runs the business.</div>
+      <h2>Stop juggling tools that don't talk.</h2>
+      <p class="lead">Sandstorm puts your whole operation in one place, with AI at the center doing the legwork.</p>
+    </div>
+    <div class="os-grid"><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><b>Operations</b><span>Jobs, dispatch, estimates and invoices</span></div><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><b>CRM</b><span>Every customer and lead, one record</span></div><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><b>Comms</b><span>Calls, call tracking and missed-call rescue</span></div><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><b>Messaging</b><span>Texts, email and review requests</span></div><div class="os-core"><img src="assets/sandstorm-ai-mark.svg" alt=""><b>AI core</b><span>Research · Write · Schedule</span></div><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></span><b>Marketing</b><span>Campaigns, follow-ups and reputation</span></div><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16V11M11 16V7M16 16v-5M21 16V4"/></svg></span><b>Ads</b><span>Spend and ROAS across Google, Meta and LSA</span></div><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><b>Financials</b><span>Paid revenue, CAC and cost per job</span></div><div class="os-mod"><span class="os-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b>Business management</b><span>Team, data health and the full picture</span></div></div>
+  
+  </div>
+</section>
+
+
+
+<!-- SAND STRIP -->
+<section class="strip" style="height:200vh" id="strip">
+  <div class="strip-inner wrap">
+    <div class="eyebrow">What the busywork looks like</div>
+    <p class="sandtext" id="sandtext">Think about last month. Leads pulled into a spreadsheet. Job totals retyped by hand. An estimate left unanswered for eleven days. A cancellation nobody called back. Ad money spent on calls that never became a paid job. Two customers named Mike merged into one.</p>
+    <p class="strip-after" id="stripAfter">That's sand in the gears. <span class="c">The system clears it.</span> <span class="o">Your team keeps the judgment.</span></p>
+  </div>
+</section>
+
+<!-- PRINCIPLE -->
+<section class="principle" id="principle">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="margin-bottom:28px">The principle</div>
+    <h2><span class="c">The system</span> does the legwork.</h2>
+    <h2 class="l2"><span class="o">People</span> do the <span class="blank" id="blank">thinking</span>.</h2>
+    <p>That is the whole design. Researching, writing and scheduling run on their own, around the clock. A person checks the work at every step, and nothing reaches a customer or a calendar until someone signs off.</p>
+  </div>
+</section>
+
+<!-- THREE JOBS TEASER -->
+<section class="sheet" id="jobs">
+  <div class="wrap">
+    <div class="reveal" style="max-width:820px">
+      <div class="eyebrow c">What the system does</div>
+      <h2 style="margin-top:18px">Three jobs, run by AI. Every one checked by a person.</h2>
+    </div>
+    <div class="tiles reveal">
+      <a class="tile" href="how-it-works.html#loop-cards"><h3 class="c">Researching</h3><p>Traces every lead, call and ad dollar across 12+ channels to the paid invoice in Housecall Pro or ServiceTitan.</p><span class="gate-note">◆ An analyst checks the numbers</span></a>
+      <a class="tile" href="how-it-works.html#loop-cards"><h3 class="c">Writing</h3><p>Drafts estimate follow-ups, reschedule texts, review requests and plain-English reports, and updates GoHighLevel.</p><span class="gate-note">◆ You approve every message</span></a>
+      <a class="tile" href="how-it-works.html#loop-cards"><h3 class="c">Scheduling</h3><p>Ranks unbooked leads, creates 24-hour reschedule tasks and times every follow-up the moment the field changes.</p><span class="gate-note">◆ Your team books the job</span></a>
+    </div>
+    <div class="hero-ctas reveal" style="margin-top:40px"><a class="btn btn-ghost" href="how-it-works.html">See how it works</a><a class="link-arrow" href="human-review.html">How human review works</a></div>
+  </div>
+  <div class="sheet-tag"><span>Sheet</span><span>S-002</span><span>Title</span><span>Three jobs</span></div>
+</section>
+<!-- QUESTION -->
+<section class="question" id="question">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="margin-bottom:28px">The question every owner asks</div>
+    <h2>Which ad paid for that job?</h2>
+    <p class="lead">For years the honest answer was "we're not sure." Sandstorm does the digging, the writing and the scheduling so your team can spend its time on the part that needs a human: deciding what to do next.</p>
+    <div class="hero-ctas" style="margin-top:34px"><a class="btn btn-primary" href="get-started.html#contact">Get the real answer</a></div>
+  </div>
+</section>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="big">The system does the work.<br><u>People make the call.</u></div>
+    <div class="fgrid">
+      <div>
+        <img src="assets/sandstorm-ai-logo-transparent-for-dark.svg" alt="Sandstorm Ai" style="height:34px;width:auto;margin-bottom:16px">
+        <p style="color:var(--muted);font-size:14px;max-width:32ch">Researching, writing and scheduling for service-based companies, with a person reviewing every step.</p>
+      </div>
+      <div><h4>Pages</h4><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="human-review.html">Human review</a><a href="results.html">Results</a><a href="blog.html">Blog</a><a href="get-started.html">Get started</a></div>
+      <div><h4>Ways in</h4><a href="get-started.html#contact">Revenue audit</a><a href="get-started.html">Onboarding</a><a href="how-it-works.html#loop-cards">Research · Write · Schedule</a></div>
+      <div><h4>Built for</h4><a>Housecall Pro</a><a>ServiceTitan</a><a>GoHighLevel</a></div>
+    </div>
+    <div class="fbottom"><span>Rev 1 · 2026</span><span>© 2026 Sandstorm Ai</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
