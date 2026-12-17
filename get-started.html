@@ -58,14 +58,16 @@
       <h2>See the exact return on every channel.</h2>
       <p class="lead">Tell us a little about your shop. We'll come back with a time to walk through your channels and what the audit will cover.</p>
     </div>
-    <form class="contact-form reveal" onsubmit="event.preventDefault();this.querySelector('.form-note').textContent='Thanks. We will be in touch shortly.';">
-      <input name="name" placeholder="Your name" required>
-      <input name="company" placeholder="Company">
-      <input class="full" type="email" name="email" placeholder="Work email" required>
+    <form class="contact-form reveal" id="auditForm">
+      <input name="name" placeholder="Your name" autocomplete="name" required>
+      <input name="company" placeholder="Company" autocomplete="organization">
+      <input type="email" name="email" placeholder="Work email" autocomplete="email" required>
+      <input type="tel" name="phone" placeholder="Phone" autocomplete="tel">
       <select name="platform" class="full"><option value="">Field software</option><option>Housecall Pro</option><option>ServiceTitan</option><option>Other</option></select>
       <textarea name="notes" placeholder="Which channels do you run today?"></textarea>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <button class="btn btn-primary full" type="submit" style="justify-content:center">Request my audit</button>
-      <span class="form-note">We reply within one business day.</span>
+      <span class="form-note" role="status">We reply within one business day.</span>
     </form>
   </div>
 </section>
@@ -87,5 +89,6 @@
   </div>
 </footer>
 <script src="assets/site.js"></script>
+<script src="assets/form.js"></script>
 </body>
 </html>
