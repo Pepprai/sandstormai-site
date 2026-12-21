@@ -6,7 +6,7 @@
 (function(){var k='sandstorm_session';if(!(sessionStorage.getItem(k)||localStorage.getItem(k)))location.replace('../signin.html');})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sandstorm system | Sandstorm Ai</title>
-<meta name="claude:search" content="A clickable app prototype for the Sandstorm Ai system. It has an approvals inbox for the research, write and schedule loop, Marketing Engine tabs for leads, calls, ads, reviews with listing rotation, Google Business Profile posts and text and email campaigns, Field Engine tabs for schedule, customers, estimates, jobs, invoices and team, a call list for booking, and a connections and rules page. Dark interface with cyan and orange accents, like a SaaS operations dashboard.">
+<meta name="claude:search" content="A clickable app prototype for the Sandstorm Ai system. It has an approvals inbox for the research, write and schedule loop, Marketing Engine tabs for leads, calls, ads, reviews with listing rotation, Google Business Profile posts and text and email campaigns, Field Engine tabs for schedule, customers, estimates, jobs, invoices and team, a call list for booking, a phone with click to call, incoming call pop-ups, customer records, numbers, tracking campaigns and call settings, and a connections and rules page. Dark interface with cyan and orange accents, like a SaaS operations dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ aside{overflow-y:auto}
 .tabs{display:flex;flex-direction:row;flex-wrap:nowrap;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin-top:-6px}
 .tabs a{flex:none;padding:10px 14px;color:var(--mu);text-decoration:none;font-size:14px;border-bottom:2px solid transparent;min-height:44px}
 .tabs a:hover{color:var(--tx)} .tabs a.on{color:var(--tx)}
-.tabs.mk a.on{border-color:var(--cy)} .tabs.fd a.on{border-color:var(--or)}
+.tabs.ph a.on{border-color:var(--tx)} .tabs.mk a.on{border-color:var(--cy)} .tabs.fd a.on{border-color:var(--or)}
 .bar3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .rot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 150px 70px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px}
 .rot:last-child{border-bottom:0}
@@ -346,6 +346,88 @@ td .btn.go{background:none;color:var(--or);border-color:rgba(224,102,27,.5)}
 td.mono{white-space:nowrap}th.n{font-family:var(--sans)}
 aside.crail{background:none;border:0;padding:0;height:auto;overflow:visible;gap:20px}
 .ev{display:flex;flex-direction:column;justify-content:flex-start}
+/* Phone */
+.tel{color:inherit;text-decoration:none;white-space:nowrap}
+.tel:hover,.who:hover{color:var(--cy)}
+.who{color:inherit;text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px}
+.phone-on .tel{display:inline-flex;align-items:center;gap:7px}
+.phone-on .tel::before{content:"";width:14px;height:14px;flex:none;background:var(--ok);-webkit-mask:var(--ph) center/contain no-repeat;mask:var(--ph) center/contain no-repeat}
+:root{--ph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E")}
+.callbtn{display:none;align-items:center;gap:9px;padding:8px 16px;min-height:42px}
+.phone-on .callbtn{display:inline-flex}
+.callbtn::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ph) center/contain no-repeat;mask:var(--ph) center/contain no-repeat}
+.callbtn[data-st=away]{color:var(--mu)} .callbtn[data-st=ready]::before{background:var(--ok)}
+nav a b[hidden]{display:none}
+.dock{position:fixed;right:20px;bottom:20px;width:368px;max-width:calc(100vw - 24px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;z-index:40;display:flex;flex-direction:column;gap:12px}
+.dock:empty{display:none}
+.pc{background:var(--p2);border:1px solid var(--ln2);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.pc.in{border-color:var(--ok)}
+.pc header{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.pc header .ib{margin-left:auto;min-width:34px;min-height:34px;border:0;font-size:15px}
+.pc header .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.pc header .dot.h{background:var(--sd)} .pc header .dot.e{background:var(--dim)}
+@media (prefers-reduced-motion:no-preference){.pc.in header .dot{animation:rg 1.2s ease-out infinite}@keyframes rg{from{box-shadow:0 0 0 0 rgba(60,201,138,.6)}to{box-shadow:0 0 0 12px rgba(60,201,138,0)}}}
+.pc h2{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.pc h2+.mono{font-size:14px;color:var(--mu);margin-top:3px}
+.pc .facts{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mu)}
+.pc .facts b{color:var(--tx);font-weight:500}
+.pc .acts .btn{flex:1;padding:10px 12px;font-size:14px}
+.pc .btn{background:var(--p3)}
+.btn.ans{background:#1F8F5F;border-color:#1F8F5F;color:#fff}.btn.ans:hover{background:#27a56f}
+.btn.end{background:#C23B36;border-color:#C23B36;color:#fff}.btn.end:hover{background:#d64a45}
+.pc .btn.ans{background:#1F8F5F}.pc .btn.end{background:#C23B36}.pc .btn.go{background:var(--or)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px}
+.ctl button{padding:6px 2px!important;background:var(--p3);border:1px solid transparent;border-radius:10px;min-height:44px;font-size:13px;padding:6px}
+.ctl button:hover{border-color:var(--ln2)}
+.ctl button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.keys button{background:var(--p3);border:1px solid transparent;border-radius:10px;min-height:46px;font:500 18px var(--mono)}
+.keys button:hover{border-color:var(--ln2)}
+.in,.pc input:not([type=checkbox]),.pc textarea{border-radius:10px}
+.fld{background:var(--p1);border:1px solid var(--ln2);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+textarea.fld{resize:vertical;min-height:70px;line-height:1.5}
+.fld::placeholder{color:var(--mu);opacity:.8}
+.hits{display:flex;flex-direction:column;max-height:200px;overflow-y:auto}
+.hits button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;min-height:44px;font-size:14px}
+.hits button:hover{background:var(--p3)} .hits small{color:var(--mu);font-size:13px}
+.pc.min{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
+.pc.min strong{font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc label.sl{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:4px}
+.pc label.tg{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:10px}
+.on-call .toast{bottom:auto;top:16px;transform:translate(-50%,-160%);z-index:50}.on-call .toast.on{transform:translate(-50%,0)}
+.toast{z-index:50}
+.phead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.phead>:last-child{margin-left:auto}
+.set{display:grid;gap:14px}
+.set label.fl,.fl{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:5px}
+.set .fl input,.set .fl select,.set .fl textarea,.frm .fld,.frm select{color:var(--tx);width:100%}
+.hrs{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px}
+.hrs label{display:flex;gap:10px;align-items:center;min-width:86px;min-height:44px;cursor:pointer}
+.hrs input[type=checkbox],.cks input{width:18px;height:18px;accent-color:var(--ok)}
+.hrs .cl{grid-column:2/-1;color:var(--mu)}
+input[type=time]{color-scheme:dark}
+.cks{display:flex;flex-wrap:wrap;gap:6px 18px}.cks label{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--tx);min-height:40px;cursor:pointer}
+.savebar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;background:var(--p2);border:1px solid var(--ln2);border-radius:14px;padding:12px 16px;z-index:4}
+.savebar[hidden]{display:none}.savebar span{margin-right:auto;font-size:14px}
+.grp2+.grp2{border-top:1px solid var(--ln);padding-top:14px}
+.grp2{display:grid;gap:12px}
+#phModal .mbox{width:min(560px,100%)}
+#phModal h2{font-size:21px;padding-right:44px}
+#phModal form{display:flex;flex-direction:column;gap:14px}
+#phModal .full{grid-column:1/-1}
+.pick{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow-y:auto}
+.err{color:var(--bad);font-size:14px}
+.err:empty{display:none}
+.custhd{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.custhd h2{font-size:26px}
+.custhd .acts{margin-left:auto}
+.custhd .btn{display:inline-flex;align-items:center;text-decoration:none}
+@media (max-width:600px){.dock{right:12px;left:12px;bottom:12px;width:auto}.frm{grid-template-columns:minmax(0,1fr)}.top{gap:10px}.custhd .acts{margin-left:0}}
+.pc a.btn,.custhd a.btn{color:var(--tx)}
+.pc header .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc header .ln::before{content:"· "}
+#phModal .fl select,.pc select{color:var(--tx)}
+@media (max-width:820px){nav .eh,nav .eh a{flex:none}}
+html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -377,6 +459,7 @@ aside.crail{background:none;border:0;padding:0;height:auto;overflow:visible;gap:
       <a href="#fd-team" data-v="fd-team">Team</a>
     </div>
     <div class="grp">Work</div>
+    <a href="#phone" data-v="phone"><i></i>Phone<b id="navMissed" hidden></b></a>
     <a href="#setup" data-v="setup"><i></i>Connections and rules</a>
   </nav>
   <div class="acct"><strong>Summit Comfort Co.</strong>Sample company · Housecall Pro + GoHighLevel</div>
@@ -392,6 +475,7 @@ aside.crail{background:none;border:0;padding:0;height:auto;overflow:visible;gap:
   <div class="top">
     <h1 id="title">Overview</h1>
     <label class="search"><input id="q" type="search" placeholder="Search leads, jobs, customers" aria-label="Search"></label>
+    <button class="btn callbtn" id="callBtn">Call</button>
     <span class="pill live">Synced 6:02 AM</span>
     
   </div>
@@ -490,7 +574,7 @@ aside.crail{background:none;border:0;padding:0;height:auto;overflow:visible;gap:
   </section>
   <section class="view" id="v-mk-calls">
     <div class="grid g4" id="callKpi"></div>
-    <div class="card"><h3>Tracking numbers<span class="pill">Call tracking</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Number</th><th>Channel</th><th class="n">Calls</th><th class="n">Answered</th><th class="n">Booked</th><th>Status</th></tr></thead><tbody id="tnTable"></tbody></table></div></div>
+    <div class="card"><h3>Tracking numbers<a class="who" style="margin-left:auto;font-size:13px;font-weight:300" href="#ph-numbers">Manage numbers</a></h3><div class="scroll"><table class="stack"><thead><tr><th>Number</th><th>Channel</th><th class="n">Calls</th><th class="n">Answered</th><th class="n">Booked</th><th>Status</th></tr></thead><tbody id="tnTable"></tbody></table></div></div>
     <div class="card"><h3>Recent calls</h3><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Caller</th><th>Number dialed</th><th class="n">Length</th><th>Outcome</th></tr></thead><tbody id="rcTable"></tbody></table></div></div>
   </section>
   <section class="view" id="v-mk-ads">
@@ -578,6 +662,13 @@ aside.crail{background:none;border:0;padding:0;height:auto;overflow:visible;gap:
       <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Lead</th><th>Phone</th><th>Channel</th><th class="n">Waiting</th><th>Reason ranked</th><th>Booking</th></tr></thead><tbody id="callTable"></tbody></table></div></div>
   </section>
 
+  <!-- PHONE -->
+  <section class="view" id="v-phone"><div data-ph="calls"></div></section>
+  <section class="view" id="v-ph-numbers"><div data-ph="numbers"></div></section>
+  <section class="view" id="v-ph-campaigns"><div data-ph="campaigns"></div></section>
+  <section class="view" id="v-ph-settings"><div data-ph="settings"></div></section>
+  <section class="view" id="v-customer"><div data-ph="customer"></div></section>
+
   <!-- SETUP -->
   <section class="view" id="v-setup">
     <div class="conn" id="conn"></div>
@@ -594,6 +685,9 @@ aside.crail{background:none;border:0;padding:0;height:auto;overflow:visible;gap:
   </section>
 </main>
 </div>
+<div class="modal" id="phModal" hidden><div class="mbox card" role="dialog" aria-modal="true" aria-labelledby="phTitle"><button class="ib mx" data-a="close" aria-label="Close">✕</button><div id="phBody"></div></div></div>
+<div class="dock" id="dock" role="region" aria-label="Phone"></div>
+<div id="phLive" aria-live="assertive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <script>
@@ -711,13 +805,37 @@ function decide(v){
   const next=items.find(x=>x.s===stage&&!state[x.id]);sel=next?next.id:i.id;
   toast('Loop closed ('+v.toLowerCase()+'): '+i.t);render();
 }
-let tt;function toast(m){$('#tmsg').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),4500)}
+let tt;function toast(m){$('#undo').hidden=false;$('#tmsg').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),4500)}
+window.ssToast=toast;
 $('#undo').onclick=()=>{if(!last)return;state[last.id]=last.prev;sel=last.id;logs.shift();last=null;$('#toast').classList.remove('on');render()};
 $('#detail').addEventListener('click',e=>{const id=e.target.id;if(id==='ok')decide('Approved');if(id==='rej')decide('Rejected');if(id==='skip')toast('Question sent to your Sandstorm analyst');if(id==='reopen'){state[sel]=null;render()}});
 $('#queue').addEventListener('click',e=>{const b=e.target.closest('.qi');if(b){sel=+b.dataset.id;renderQueue();renderDetail();if(innerWidth<980)$('#detail').scrollIntoView({behavior:'smooth'})}});
 $('#lpStages').addEventListener('click',e=>{const b=e.target.closest('.stage');if(!b)return;stage=b.dataset.s;const f=items.find(x=>x.s===stage&&!state[x.id])||items.find(x=>x.s===stage);sel=f.id;render()});
 $('#ovLoop').addEventListener('click',e=>{const b=e.target.closest('.stage');if(!b)return;stage=b.dataset.s;const f=items.find(x=>x.s===stage&&!state[x.id])||items.find(x=>x.s===stage);sel=f.id;location.hash='loop'});
 $('#lpFilt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;document.querySelectorAll('#lpFilt .chip').forEach(c=>c.classList.toggle('on',c===b));renderQueue()});
+
+/* Sample customers, shared by the tables above and the phone */
+const PEOPLE=[
+ {id:'C-3102',name:'Dana Whitfield',phone:'(555) 201-4478',city:'Mesa',address:'1420 E Main St, Mesa',source:'Google Local Services',tags:['Maintenance plan'],jobs:3,value:4210,open:[],history:[{when:'Dec 12',text:'Paid $1,840',kind:'p'},{when:'Dec 11',text:'Follow-up visit',kind:'f'},{when:'Nov 4',text:'AC repair, paid $1,190',kind:'p'},{when:'Nov 1',text:'Call, 3m 12s',kind:'m'},{when:'Jun 2025',text:'Maintenance visit, paid $1,180',kind:'p'}]},
+ {id:'C-4088',name:'Carla Ruiz',phone:'(555) 377-2201',city:'Gilbert',address:'88 N Val Vista Dr, Gilbert',source:'Google Ads search',tags:['Install'],jobs:1,value:4650,open:[{label:'Furnace install, job #4418',amount:9300}],history:[{when:'Dec 15',text:'Install in progress',kind:'f'},{when:'Dec 8',text:'Approved $9,300, deposit paid $4,650',kind:'p'},{when:'Dec 3',text:'Estimate E-2198 sent',kind:'f'},{when:'Dec 1',text:'Form filled',kind:'m'}]},
+ {id:'C-2954',name:'Priya Raman',phone:'(555) 508-9963',city:'Scottsdale',source:'Referral',tags:['Maintenance plan'],jobs:5,value:6840,open:[],history:[{when:'Dec 14',text:'AC tune-up, Luis C., paid $189',kind:'p'},{when:'2024',text:'Referred by a neighbor',kind:'m'}]},
+ {id:'C-4051',name:'Ben Ashby',phone:'(555) 612-4410',city:'Chandler',address:'302 W Ray Rd, Chandler',source:'Google Business Profile',tags:['New'],jobs:1,value:620,open:[{label:'Invoice INV-9018',amount:620}],history:[{when:'Dec 15',text:'AC diagnostic, invoiced $620',kind:'f'},{when:'Dec 13',text:'Chat from Google profile',kind:'m'}]},
+ {id:'C-3315',name:'Gina Hart',phone:'(555) 145-7720',city:'Tempe',source:'Mailers',tags:['Warranty open'],jobs:2,value:2380,open:[{label:'Warranty callback, furnace',amount:0},{label:'Overdue invoice INV-8874',amount:1260}],history:[{when:'Nov 9',text:'Furnace repair, job #4371',kind:'f'}]},
+ {id:'C-4132',name:'Owen Bright',phone:'(555) 930-1184',city:'Mesa',source:'Meta',tags:['Do Not Market'],jobs:0,value:0,open:[{label:'Reschedule water heater install',amount:2950}],history:[{when:'Dec 15',text:'Canceled by customer',kind:'f'},{when:'Dec 10',text:'Water heater install booked',kind:'f'},{when:'Dec 9',text:'Meta form, winter tune-up offer',kind:'m'}]},
+ {id:'C-4120',name:'Tasha Green',phone:'(555) 640-1193',city:'Chandler',address:'2210 W Elliot Rd, Chandler',source:'Google Ads search',tags:[],jobs:0,value:0,open:[{label:'AC not cooling, visit to confirm',amount:420}],history:[{when:'Today',text:'Call, 4m',kind:'m'}]},
+ {id:'C-3977',name:'Linda Park',phone:'(555) 620-3358',city:'Gilbert',source:'Google Local Services',tags:[],jobs:1,value:310,open:[{label:'Estimate E-2236, water heater',amount:4180}],history:[{when:'Yesterday',text:'Estimate E-2236 opened',kind:'f'},{when:'Yesterday',text:'Call, 2m',kind:'m'},{when:'Mar 6',text:'Drain cleaning, paid $310',kind:'p'}]},
+ {id:'C-3890',name:'Hector Vance',phone:'(555) 722-5310',city:'Mesa',source:'Google Local Services',tags:[],jobs:0,value:0,open:[{label:'Estimate E-2214, full system',amount:11800}],history:[{when:'Dec 6',text:'Estimate E-2214 sent',kind:'f'}]},
+ {id:'C-4140',name:'Mia Torres',phone:'(555) 903-4471',city:'Tempe',source:'Google Business Profile',tags:['New'],jobs:0,value:0,open:[],history:[{when:'Dec 3',text:'Missed call',kind:'m'}]},
+ {id:'C-4012',name:'Ivy Cole',phone:'(555) 266-0835',city:'Gilbert',address:'61 E Baseline Rd, Gilbert',source:'Mailers',tags:[],jobs:0,value:0,open:[{label:'Estimate E-2209, water heater',amount:2240}],history:[{when:'Dec 1',text:'Estimate E-2209 sent',kind:'f'}]},
+ {id:'C-2871',name:'Nate Brooks',phone:'(555) 419-7726',city:'Scottsdale',address:'940 N Hayden Rd, Scottsdale',source:'Referral',tags:['Maintenance due'],jobs:4,value:1480,open:[],history:[{when:'Dec 2025',text:'Maintenance visit',kind:'f'}]},
+ {id:'C-4145',name:'Ray Okafor',phone:'(555) 188-2047',city:'',source:'Meta',tags:['New'],jobs:0,value:0,open:[],history:[{when:'Today',text:'Meta form, asked about pricing',kind:'m'}]},
+ {id:'C-3790',name:'Elena Shaw',phone:'(555) 534-6018',city:'',source:'SEO, website',tags:[],jobs:0,value:0,open:[],history:[{when:'Oct 29',text:'Website form, chose "next month"',kind:'m'}]},
+ {id:'C-3604',name:'Paul Ng',phone:'(555) 871-3392',city:'',source:'TV',tags:[],jobs:0,value:0,open:[],history:[{when:'Sep 18',text:'Called twice, no booking',kind:'m'}]},
+ {id:'C-2210',name:'Jorge Moreno',phone:'(555) 222-6140',city:'Chandler',source:'Yard signs',tags:[],jobs:2,value:940,open:[],history:[{when:'Aug 2',text:'Thermostat swap, paid $380',kind:'p'}]},
+ {id:'C-3381',name:'Julia Moreno',phone:'(555) 222-6140',city:'Tempe',source:'Referral',tags:[],jobs:1,value:275,open:[],history:[{when:'May 20',text:'Diagnostic, paid $275',kind:'p'}]}];
+window.SS_PEOPLE=PEOPLE;
+const who=n=>{const p=PEOPLE.find(x=>x.name===n);return p?`<a class="who" href="#customer/${p.id}">${esc(n)}</a>`:esc(n)};
+const tel=(p,n)=>{const c=PEOPLE.find(x=>x.name===n);return `<a class="tel mono" href="tel:+1${p.replace(/\D/g,'')}" data-call="+1${p.replace(/\D/g,'')}"${c?` data-cust="${c.id}"`:''}>${esc(p)}</a>`};
 
 /* Marketing */
 const CH=[['Google Local Services',4200,58,31,52400],['Google Ads search',9800,96,38,61200],['Google Business Profile',0,44,21,22800],['Meta',6400,74,14,15100],['SEO, website',1500,38,15,14200],['Referral',0,22,13,12600],['Mailers',4800,19,7,7900],['TV',8000,27,6,6400],['ChatGPT and Perplexity',0,9,4,3100],['Yard signs',240,13,5,2900],['SMS campaigns',0,8,4,2000],['Email campaigns',0,4,2,800]];
@@ -735,7 +853,7 @@ $('#wbTable').innerHTML=[['Dana Whitfield','Paid','Luis C.',1840,'Customer'],['B
 /* Calls */
 const CALLS=[['Ray Okafor','(555) 188-2047','Meta',2,'New lead, asked about pricing'],['Tasha Green','(555) 640-1193','Google Ads search',6,'Asked for a quote, never booked'],['Hector Vance','(555) 722-5310','Google Local Services',9,'Estimate $11,800, no reply'],['Mia Torres','(555) 903-4471','Google Business Profile',12,'Missed call, no callback'],['Ivy Cole','(555) 266-0835','Mailers',14,'Estimate $2,240, opened twice'],['Nate Brooks','(555) 419-7726','Referral',31,'Past customer, maintenance due'],['Elena Shaw','(555) 534-6018','SEO, website',47,'Form, chose "next month"'],['Paul Ng','(555) 871-3392','TV',88,'Called twice, no booking']];
 const booked={};
-function renderCalls(){$('#callTable').innerHTML=CALLS.map((c,i)=>`<tr><td class="mono">${i+1}</td><td>${esc(c[0])}</td><td class="mono">${c[1]}</td><td>${esc(c[2])}</td><td class="n">${c[3]}d</td><td>${esc(c[4])}</td><td>${booked[i]?`<span class="st ok">${booked[i]}</span>`:`<div class="acts"><button class="btn go" data-b="${i}">Book</button><button class="btn" data-n="${i}">No answer</button></div>`}</td></tr>`).join('')}
+function renderCalls(){$('#callTable').innerHTML=CALLS.map((c,i)=>`<tr><td class="mono">${i+1}</td><td>${who(c[0])}</td><td>${tel(c[1],c[0])}</td><td>${esc(c[2])}</td><td class="n">${c[3]}d</td><td>${esc(c[4])}</td><td>${booked[i]?`<span class="st ok">${booked[i]}</span>`:`<div class="acts"><button class="btn go" data-b="${i}">Book</button><button class="btn" data-n="${i}">No answer</button></div>`}</td></tr>`).join('')}
 renderCalls();
 $('#callTable').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.b??b.dataset.n);booked[i]=b.dataset.b!==undefined?'Booked by you':'Try again tomorrow';toast(CALLS[i][0]+': '+booked[i].toLowerCase());renderCalls()});
 
@@ -761,7 +879,7 @@ chips('#leadFilt',['All','Booked','Needs attention','New'],f=>tbl('#leadsFull',L
 kpis('#callKpi',[['Calls, 30 days','284','+11%'],['Answered','84%','−2 pts',1],['Booked from calls','117','+9%'],['Missed calls','6']]);
 const TN=[['(555) 014-2290','Main line, website',92,81,38,'ok','Mapped'],['(555) 201-0001','Google Local Services',58,51,31,'ok','Mapped'],['(555) 201-0002','Google Ads search',61,52,24,'ok','Mapped'],['(555) 201-0003','Google Business Profile',33,26,12,'ok','Mapped'],['(555) 201-0004','Meta',14,11,5,'ok','Mapped'],['(555) 201-0005','TV, local morning spot',12,9,4,'ok','Mapped'],['(555) 310-0092','Not assigned',14,9,3,'wa','Unmapped']];
 tbl('#tnTable',TN.map(t=>`<tr><td class="mono">${t[0]}</td><td>${esc(t[1])}</td><td class="n">${t[2]}</td><td class="n">${t[3]}</td><td class="n">${t[4]}</td><td><span class="st ${t[5]}">${t[6]}</span></td></tr>`));
-tbl('#rcTable',[['9:12 AM','Tasha Green','Google Ads search','4:02','Booked'],['8:51 AM','(555) 448-1290','Main line','0:00','Missed, callback task made'],['8:33 AM','Unknown','(555) 310-0092','1:14','Asked for a quote'],['8:05 AM','Linda Park','Google Local Services','2:20','Estimate question']].map(c=>`<tr><td class="mono">${c[0]}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td class="n">${c[3]}</td><td>${esc(c[4])}</td></tr>`));
+tbl('#rcTable',[['9:12 AM','Tasha Green','Google Ads search','4:02','Booked'],['8:51 AM','(555) 448-1290','Main line','0:00','Missed, callback task made'],['8:33 AM','Unknown','(555) 310-0092','1:14','Asked for a quote'],['8:05 AM','Linda Park','Google Local Services','2:20','Estimate question']].map(c=>`<tr><td class="mono">${c[0]}</td><td>${who(c[1])}</td><td>${esc(c[2])}</td><td class="n">${c[3]}</td><td>${esc(c[4])}</td></tr>`));
 
 /* Ads */
 kpis('#adKpi',[['Ad spend, 30 days','$20,400','+14%',1],['Leads from ads','228','+10%'],['Paid revenue from ads','$128,700','+21%'],['Return on ad spend','6.3x','+0.4x']]);
@@ -862,7 +980,7 @@ const dayOpts=sel=>Array.from({length:14},(_,i)=>i-1).map(o=>`<option value="${o
 function showJob(id){const [j,o]=findJob(id);if(!j)return;mJob=id;mDay=o;const list=dayJobs(o);
   $('#mBody').innerHTML=`<div class="meta"><span class="st ${j.k==='dn'?'ok':j.k==='nw'?'sd':'wa'}">${j.st}</span>${conflict(j,list)?'<span class="st bd">Overlaps another job</span>':''}</div>
   <h2 id="mTitle">${esc(j.c)}</h2><p class="note">${esc(j.w)}${j.num?' · Job '+j.num:''}</p>
-  <dl class="kv"><dt>When</dt><dd>${dayName(o)}, ${fmtH(j.s)} to ${fmtH(j.e)}</dd><dt>Tech</dt><dd><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${TECHS[j.t][3]};margin-right:6px"></i>${TECHS[j.t][0]}</dd><dt>Address</dt><dd>${esc(j.addr||'—')}</dd><dt>Phone</dt><dd class="mono">${esc(j.phone||'—')}</dd><dt>Value</dt><dd>${j.val?money(j.val):'—'}</dd><dt>Lead source</dt><dd>${esc(j.src||'—')}</dd></dl>
+  <dl class="kv"><dt>When</dt><dd>${dayName(o)}, ${fmtH(j.s)} to ${fmtH(j.e)}</dd><dt>Tech</dt><dd><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${TECHS[j.t][3]};margin-right:6px"></i>${TECHS[j.t][0]}</dd><dt>Address</dt><dd>${esc(j.addr||'—')}</dd><dt>Phone</dt><dd>${j.phone?tel(j.phone,j.c):'—'}</dd><dt>Value</dt><dd>${j.val?money(j.val):'—'}</dd><dt>Lead source</dt><dd>${esc(j.src||'—')}</dd></dl>
   ${j.k==='dn'?'':`<div class="frm"><label>Tech<select id="jTech">${TECHS.map((t,i)=>`<option value="${i}" ${i===j.t?'selected':''} ${isOff(o,i)?'disabled':''}>${t[0]}</option>`).join('')}</select></label><label>Day<select id="jDay">${dayOpts(o)}</select></label><label>Start<select id="jStart">${timeOpts(j.e-j.s,j.s)}</select></label><label>Length<select id="jLen">${[1,1.5,2,3,4,6,8].map(l=>`<option value="${l}" ${l===j.e-j.s?'selected':''}>${l} hours</option>`).join('')}</select></label></div>`}
   ${j.k==='nw'?'<p class="gate">◆ This booking is not on the tech\'s calendar until a CSR confirms it with the customer.</p>':''}
   <div class="acts">${j.k==='nw'?'<button class="btn go" id="jConfirm">Confirm booking</button>':''}${j.k===''?'<button class="btn go" id="jSave">Save changes</button><button class="btn" id="jOmw">On-my-way text</button><button class="btn" id="jDone">Mark complete</button>':''}${j.k!=='dn'?'<button class="btn no" id="jCancel">Cancel job</button>':''}</div>`;openModal()}
@@ -904,7 +1022,7 @@ drawSched();
 
 
 /* Customers */
-tbl('#custTable',[['Dana Whitfield','(555) 201-4478','Mesa','Google Local Services',3,4210,'Maintenance plan'],['Carla Ruiz','(555) 377-2201','Gilbert','Google Ads search',1,4650,'Install'],['Priya Raman','(555) 508-9963','Scottsdale','Referral',5,6840,'Maintenance plan'],['Ben Ashby','(555) 612-4410','Chandler','Google Business Profile',1,620,'New'],['Gina Hart','(555) 145-7720','Tempe','Mailers',2,2380,'Warranty open'],['Owen Bright','(555) 930-1184','Mesa','Meta',0,0,'Do Not Market']].map(c=>`<tr><td>${esc(c[0])}</td><td class="mono">${c[1]}</td><td>${c[2]}</td><td>${esc(c[3])}</td><td class="n">${c[4]}</td><td class="n">${money(c[5])}</td><td><span class="st ${c[6]==='Do Not Market'||c[6]==='Warranty open'?'bd':'sd'}">${c[6]}</span></td></tr>`));
+tbl('#custTable',[['Dana Whitfield','(555) 201-4478','Mesa','Google Local Services',3,4210,'Maintenance plan'],['Carla Ruiz','(555) 377-2201','Gilbert','Google Ads search',1,4650,'Install'],['Priya Raman','(555) 508-9963','Scottsdale','Referral',5,6840,'Maintenance plan'],['Ben Ashby','(555) 612-4410','Chandler','Google Business Profile',1,620,'New'],['Gina Hart','(555) 145-7720','Tempe','Mailers',2,2380,'Warranty open'],['Owen Bright','(555) 930-1184','Mesa','Meta',0,0,'Do Not Market']].map(c=>`<tr><td>${who(c[0])}</td><td>${tel(c[1],c[0])}</td><td>${c[2]}</td><td>${esc(c[3])}</td><td class="n">${c[4]}</td><td class="n">${money(c[5])}</td><td><span class="st ${c[6]==='Do Not Market'||c[6]==='Warranty open'?'bd':'sd'}">${c[6]}</span></td></tr>`));
 
 /* Estimates */
 $('#estPipe').innerHTML=[['Draft',6],['Sent, not opened',38],['Opened',27],['Approved',39],['Declined',8]].map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
@@ -984,11 +1102,539 @@ function applyShut(){document.querySelectorAll('.cv').forEach(b=>{const g=b.data
 document.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{const g=b.dataset.g;shut.has(g)?shut.delete(g):shut.add(g);try{localStorage.setItem('ss-shut',JSON.stringify([...shut]))}catch(e){}applyShut()});
 applyShut();
 /* Routing */
-const TITLES={overview:'Overview',loop:'Loops',marketing:'Marketing Engine',field:'Field Engine',calls:'Call list',setup:'Connections and rules','mk-leads':'Leads','mk-calls':'Calls and tracking','mk-ads':'Ads','mk-reviews':'Reviews','mk-gbp':'GBP posts','mk-msg':'Text and email','fd-schedule':'Schedule','fd-customers':'Customers','fd-estimates':'Estimates','fd-jobs':'Jobs','fd-invoices':'Invoices','fd-team':'Team'};
-const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','calls','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team']};
-document.querySelectorAll('.view').forEach(sec=>{const v=sec.id.slice(2);const g=SUBS.mk.includes(v)?'mk':SUBS.fd.includes(v)?'fd':null;if(!g)return;const t=document.createElement('div');t.className='tabs '+g;t.setAttribute('role','navigation');t.setAttribute('aria-label','Engine tabs');t.innerHTML=SUBS[g].map(x=>`<a href="#${x}" class="${x===v?'on':''}">${x===SUBS[g][0]?'Overview':TITLES[x]}</a>`).join('');sec.prepend(t)});
-function route(){const v=TITLES[location.hash.slice(1)]?location.hash.slice(1):'overview';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='marketing'&&SUBS.mk.includes(v))||(a.dataset.v==='field'&&SUBS.fd.includes(v))));$('#title').innerHTML=(SUBS.mk.includes(v)&&v!=='marketing'?'<span class="crumb mk">Marketing Engine</span>':SUBS.fd.includes(v)&&v!=='field'?'<span class="crumb fd">Field Engine</span>':'')+esc(TITLES[v]);render();scrollTo(0,0)}
+const TITLES={overview:'Overview',loop:'Loops',marketing:'Marketing Engine',field:'Field Engine',calls:'Call list',setup:'Connections and rules','mk-leads':'Leads','mk-calls':'Calls and tracking','mk-ads':'Ads','mk-reviews':'Reviews','mk-gbp':'GBP posts','mk-msg':'Text and email','fd-schedule':'Schedule','fd-customers':'Customers','fd-estimates':'Estimates','fd-jobs':'Jobs','fd-invoices':'Invoices','fd-team':'Team',phone:'Phone','ph-numbers':'Numbers','ph-campaigns':'Tracking campaigns','ph-settings':'Call settings',customer:'Customer'};
+const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','calls','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team'],ph:['phone','ph-numbers','ph-campaigns','ph-settings']};
+document.querySelectorAll('.view').forEach(sec=>{const v=sec.id.slice(2);const g=SUBS.mk.includes(v)?'mk':SUBS.fd.includes(v)?'fd':SUBS.ph.includes(v)?'ph':null;if(!g)return;const t=document.createElement('div');t.className='tabs '+g;t.setAttribute('role','navigation');t.setAttribute('aria-label',g==='ph'?'Phone tabs':'Engine tabs');t.innerHTML=SUBS[g].map(x=>`<a href="#${x}" class="${x===v?'on':''}">${x===SUBS[g][0]?g==='ph'?'Calls':'Overview':TITLES[x]}</a>`).join('');sec.prepend(t)});
+function route(){const h=location.hash.slice(1).split('/')[0],v=TITLES[h]?h:'overview';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='marketing'&&SUBS.mk.includes(v))||(a.dataset.v==='field'&&(SUBS.fd.includes(v)||v==='customer'))||(a.dataset.v==='phone'&&SUBS.ph.includes(v))));$('#title').innerHTML=(SUBS.mk.includes(v)&&v!=='marketing'?'<span class="crumb mk">Marketing Engine</span>':SUBS.fd.includes(v)&&v!=='field'?'<span class="crumb fd">Field Engine</span>':SUBS.ph.includes(v)&&v!=='phone'?'<span class="crumb">Phone</span>':'')+esc(TITLES[v]);render();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
+}
+</script>
+<script>
+/* PHONE
+   The screens for Sandstorm's own phone service. This file draws everything; the phone backend plugs in through
+   one object, the adapter:
+
+     SandstormPhone.connect(adapter)        start using a real phone backend
+     SandstormPhone.emit(type, payload)     tell the app what just happened (a call is ringing, a call ended...)
+     SandstormPhone.setDirectory(directory) where customer records come from
+
+   Any optional adapter method that is missing hides its button. Every method may return a promise; if it rejects,
+   the person sees the error's message and nothing changes on screen. With no adapter connected, the phone buttons
+   stay hidden and phone numbers are ordinary tel: links. The sample app connects the demo adapter at the bottom.
+
+   Adapter, calls (required: load, dial, answer, hangup)
+     load() -> {agent:{id,name,available}, team:[{id,name,status}], numbers, campaigns, settings, calls}
+     dial({id,to,from,customerId})          use this id in every event about the call, or return {id} with your own
+     answer(id)  hangup(id)  decline(id)    decline sends the caller to voicemail
+     mute(id,on)  hold(id,on)  record(id,on)  sendDigit(id,digit)
+     transfer(id,{to,userId,announce})      to is a phone number, userId a teammate
+     setAvailable(on)   setDevices({mic,speaker})
+     saveCall(id,{outcome,notes,customerId,callerName})   recordingUrl(id) -> url
+   Adapter, setup
+     searchNumbers({area,type}) -> [{number,place,monthly}]   buyNumber({number,label,campaignId,route})
+     portNumber({number,carrier,account,pin,name,address})    updateNumber(id,patch)   releaseNumber(id)
+     saveCampaign(campaign) (no id = new)   saveSettings(settings)
+     Each save returns the saved record.
+
+   Events
+     status         {state:'ready'|'connecting'|'offline', message}
+     call.incoming  {id,from,to,callerName,customerId}        call.ringing {id}      call.connected {id}
+     call.updated   {id,muted,held,recording}
+     call.ended     {id,reason}   reason: hangup, missed, declined, elsewhere, busy, no_answer, failed
+     call.logged    a call record (added, or replaced by id)
+     data           {numbers|campaigns|settings|team|calls: replacement}
+
+   Records (phone numbers are always E.164, like +16025550123; times are ISO)
+     number    {id,number,label,type:'local'|'tollfree',status:'active'|'porting'|'off',campaignId,route,whisper,monthly,calls,answered,booked}
+     route     'group:<id>' | 'user:<id>' | 'voicemail'
+     campaign  {id,name,channel,status:'on'|'off',start,end,swap:{on,match}}
+     call      {id,at,dir:'in'|'out',phone,name,customerId,number,seconds,result:'answered'|'missed'|'voicemail'|'no_answer',by,outcome,notes,recording,transcript}
+     settings  see SETTINGS in the demo adapter
+   Directory (customer records, not the phone company's job)
+     lookup(e164) -> [customer]   search(text) -> [customer]   get(id) -> customer   create({name,phone}) -> customer (optional)
+     customer  {id,name,phone,city,address,source,tags:[],jobs,value,open:[{label,amount}],history:[{when,text,kind:'m'|'f'|'p'}]}  */
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(+n||0).toLocaleString('en-US');
+const norm=p=>{const s=String(p??'').trim(),d=s.replace(/\D/g,'');return s[0]==='+'?'+'+d:d.length===10?'+1'+d:d.length===11&&d[0]==='1'?'+'+d:d};
+const fmt=p=>{const n=norm(p),m=n.match(/^\+1(\d{3})(\d{3})(\d{4})$/);return m?`(${m[1]}) ${m[2]}-${m[3]}`:n};
+const clock=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const when=t=>{const d=new Date(t),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate())/864e5,ago=Math.round(day(n)-day(d)),tm=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return ago===0?tm:ago===1?'Yesterday '+tm:d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+tm};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const custLink=(id,name)=>`<a class="who" href="#customer/${encodeURIComponent(id)}">${esc(name)}</a>`;
+const telLink=(p,name)=>p?`<a class="tel mono" href="tel:${esc(norm(p))}" data-call="${esc(norm(p))}" data-name="${esc(name||'')}">${esc(fmt(p))}</a>`:'—';
+const opt=(v,t,sel)=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`;
+const st=(c,t)=>`<span class="st ${c}">${esc(t)}</span>`;
+const say=m=>{const u=$('#undo');window.ssToast(m);if(u)u.hidden=true};
+const fail=(what,e)=>say(what+(e&&e.message?'. '+e.message:'. Try again.'));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const OUTCOMES=['Booked','Estimate','Follow up','Question','Wrong number','Spam'];
+const CHANNELS=['Google Local Services','Google Ads search','Google Business Profile','Meta','SEO, website','Mailers','TV','Radio','Yard signs','Truck wrap','Referral','Other'];
+
+let A=null,dir=null,demo=false,status={state:'offline'},failed='';
+let D={agent:{},team:[],numbers:[],campaigns:[],settings:null,calls:[]};
+let live=[],dialer=null,early={},seq=0;
+const can=f=>!!A&&typeof A[f]==='function';
+const byId=(l,id)=>l.find(x=>x.id===id);
+const numOf=p=>D.numbers.find(n=>norm(n.number)===norm(p));
+const campOf=p=>{const n=numOf(p);return n&&byId(D.campaigns,n.campaignId)};
+const lineName=p=>{const c=campOf(p),n=numOf(p);return c?c.name:n?n.label||fmt(p):p?fmt(p):''};
+const active=()=>live.find(c=>c.state==='active');
+const dirCall=async(f,...a)=>{try{return dir&&dir[f]?await dir[f](...a):null}catch(e){return null}};
+const prefs=(()=>{try{return JSON.parse(localStorage.getItem('ss-phone')||'{}')}catch(e){return {}}})();
+const savePrefs=()=>{try{localStorage.setItem('ss-phone',JSON.stringify(prefs))}catch(e){}};
+
+/* ---------- connection ---------- */
+async function connect(adapter){
+  A=adapter;demo=!!adapter.demo;failed='';status={state:'connecting'};page();
+  try{const d=await adapter.load();if(A!==adapter)return;D=Object.assign(D,d);status={state:'ready'};if(prefs.mic||prefs.speaker)setDevices()}
+  catch(e){if(A!==adapter)return;status={state:'offline'};failed=(e&&e.message)||'The phone service did not answer.'}
+  chrome();page();
+}
+const setDevices=async()=>{if(can('setDevices'))try{await A.setDevices({mic:prefs.mic||'',speaker:prefs.speaker||''})}catch(e){fail('Could not switch audio device',e)}};
+function chrome(){
+  const on=!!A&&status.state!=='offline';
+  document.documentElement.classList.toggle('phone-on',on);
+  const b=$('#callBtn');b.dataset.st=status.state==='ready'&&D.agent.available!==false?'ready':'away';
+  b.title=status.state!=='ready'?'Phone is connecting':D.agent.available!==false?'Taking calls':'Not taking calls';
+  const n=D.calls.filter(needsCall).length,m=$('#navMissed');m.textContent=n;m.hidden=!n;m.title=plural(n,'missed call')+' to return';
+}
+const needsCall=c=>c.dir==='in'&&(c.result==='missed'||c.result==='voicemail')&&!c.outcome&&!D.calls.some(x=>x.result==='answered'&&x.phone===c.phone&&x.at>c.at);
+
+/* ---------- calls ---------- */
+const newCall=o=>Object.assign({state:'incoming',matches:[],customer:null,notes:'',outcome:'',muted:false,recording:false,panel:'',start:0,secs:0},o);
+async function identify(c){
+  const one=c.customerId?await dirCall('get',c.customerId):null;
+  c.matches=one?[one]:(await dirCall('lookup',c.phone))||[];
+  c.customer=c.matches.length===1?c.matches[0]:null;c.checked=true;
+  if(c.state==='incoming')announce(c);
+  dock();
+}
+const nameOf=c=>c.customer?c.customer.name:c.matches.length>1?plural(c.matches.length,'customer')+' share this number':c.callerName||'New caller';
+async function startCall(to,customer){
+  const num=norm(to);if(num.replace(/\D/g,'').length<3){say('Enter a phone number to call');return}
+  if(status.state!=='ready'){say('The phone is still connecting');return}
+  if(live.some(c=>c.dir==='out'&&c.state==='dialing')){say('A call is already being placed');return}
+  if(!await clearLine())return;
+  const from=(dialer&&dialer.from)||(D.settings&&D.settings.callerId)||(D.numbers[0]||{}).number||'';
+  const c=newCall({id:'call-'+Date.now()+'-'+(++seq),dir:'out',phone:num,line:from,state:'dialing',customer:customer||null,customerId:customer&&customer.id});
+  live.push(c);dialer=null;dock();identify(c);
+  try{
+    const r=await A.dial({id:c.id,to:num,from,customerId:c.customerId||null});
+    if(r&&r.id)c.id=r.id;
+    c.placed=true;(early[c.id]||[]).forEach(([t,p])=>emit(t,p));delete early[c.id];
+    if(c.cancel)A.hangup(c.id);
+  }catch(e){live=live.filter(x=>x!==c);dock();fail('The call did not go through',e)}
+}
+/* Before a second call: put the current one on hold, or end it if the backend has no hold */
+async function clearLine(){
+  const c=active();if(!c)return true;
+  try{if(can('hold')){await A.hold(c.id,true);c.state='held'}else await A.hangup(c.id);dock();return true}
+  catch(e){fail('Could not put the current call on hold',e);return false}
+}
+async function run(c,f,args,what,done){try{await A[f](c.id,...args);done&&done();dock()}catch(e){c.busy=false;dock();fail(what,e)}}
+async function answer(c){
+  if(c.busy)return;c.busy=true;dock();
+  if(!await clearLine()){c.busy=false;return dock()}
+  run(c,'answer',[],'Could not answer the call');
+}
+function hangup(c){if(c.dir==='out'&&!c.placed){c.cancel=true;c.state='ended';live=live.filter(x=>x!==c);return dock()}run(c,'hangup',[],'Could not hang up')}
+function emit(type,p={}){
+  if(type==='status'){status=p;failed=p.state==='offline'?p.message||'The phone service is offline.':'';chrome();return page()}
+  if(type==='data'){Object.assign(D,p);chrome();return page()}
+  if(type==='call.logged'){const i=D.calls.findIndex(c=>c.id===p.id);i<0?D.calls.unshift(p):D.calls[i]=p;D.calls.sort((a,b)=>a.at<b.at?1:-1);chrome();return page(['calls','customer'])}
+  if(type==='call.incoming'){
+    if(byId(live,p.id))return;
+    const c=newCall({id:p.id,dir:'in',phone:norm(p.from),line:p.to,callerName:p.callerName,customerId:p.customerId});
+    live.push(c);dock();ring();identify(c);return}
+  const c=byId(live,p.id);
+  if(!c){(early[p.id]=early[p.id]||[]).push([type,p]);return}
+  if(type==='call.ringing')c.state='ringing';
+  if(type==='call.connected'){c.state='active';c.busy=false;c.start=Date.now();if(c.dir==='in'&&c.customer&&D.settings&&D.settings.openRecord!==false)location.hash='customer/'+encodeURIComponent(c.customer.id)}
+  if(type==='call.updated'){if('muted'in p)c.muted=p.muted;if('recording'in p)c.recording=p.recording;if('held'in p)c.state=p.held?'held':'active'}
+  if(type==='call.ended'){
+    const talked=!!c.start;c.secs=talked?(Date.now()-c.start)/1000:0;
+    if(talked&&p.reason!=='elsewhere'){c.state='ended';c.panel=''}
+    else{live=live.filter(x=>x!==c);const w=nameOf(c);
+      const t={missed:'Missed call from '+w,declined:w+' sent to voicemail',elsewhere:'A teammate took the call from '+w,busy:fmt(c.phone)+' is busy',no_answer:'No answer from '+(c.customer?c.customer.name:fmt(c.phone)),failed:'The call did not go through'}[p.reason];if(t)say(t)}
+  }
+  ring();dock();
+}
+const secsOf=c=>c.start?(Date.now()-c.start)/1000:0;
+setInterval(()=>document.querySelectorAll('[data-clock]').forEach(e=>{const c=byId(live,e.dataset.clock);if(c&&c.state!=='ended')e.textContent=clock(secsOf(c))}),500);
+
+/* ---------- ringing: sound, tab title, desktop notice ---------- */
+let ac=null,ringT=0,title0='';
+function beep(){
+  if(prefs.silent||A&&A.ownRingtone)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const g=ac.createGain(),t=ac.currentTime,quiet=active()?.02:.09;g.connect(ac.destination);
+    [0,.45].forEach(o=>{g.gain.setValueAtTime(quiet,t+o);g.gain.setValueAtTime(0,t+o+.32)});
+    [440,554].forEach(f=>{const w=ac.createOscillator();w.frequency.value=f;w.connect(g);w.start(t);w.stop(t+.8)})}catch(e){}
+}
+function ring(){
+  const inc=live.filter(c=>c.state==='incoming');
+  if(inc.length&&!ringT){title0=document.title;beep();let f=0;ringT=setInterval(()=>{const c=live.find(x=>x.state==='incoming');if(!c)return;f++;document.title=f%2?'Incoming call: '+nameOf(c):title0;if(f%3===0)beep()},1000)}
+  if(!inc.length&&ringT){clearInterval(ringT);ringT=0;document.title=title0}
+}
+function announce(c){
+  $('#phLive').textContent='Incoming call from '+nameOf(c)+(lineName(c.line)?' on '+lineName(c.line):'');
+  if(document.hidden&&prefs.notify&&'Notification'in window&&Notification.permission==='granted')try{const n=new Notification(nameOf(c),{body:fmt(c.phone)+' · '+lineName(c.line),tag:c.id});n.onclick=()=>{focus();n.close()}}catch(e){}
+}
+
+/* ---------- dock: dialer, incoming pop-up, call in progress, wrap-up ---------- */
+const KEYS=['1','2','3','4','5','6','7','8','9','*','0','#'];
+const keypad=a=>`<div class="keys">${KEYS.map(k=>`<button data-a="${a}" data-k="${k}">${k}</button>`).join('')}</div>`;
+function facts(c){
+  const p=c.customer;let h='';
+  if(c.matches.length>1&&!p)h=`<div class="hits">${c.matches.map(m=>`<button data-a="match" data-m="${esc(m.id)}"><span>${esc(m.name)}</span><small>${esc(m.city||m.id)}</small></button>`).join('')}</div>`;
+  else if(p){
+    const a=[p.city,p.jobs!=null?plural(p.jobs,'job'):'',p.value?money(p.value)+' lifetime':''].filter(Boolean).join(' · ');
+    h=`<div class="facts">${a?`<span>${esc(a)}</span>`:''}${(p.open||[]).slice(0,2).map(o=>`<span><b>${esc(o.label)}</b>${o.amount?', '+money(o.amount):''}</span>`).join('')}${(p.tags||[]).length?`<span>${esc(p.tags.join(', '))}</span>`:''}</div>`}
+  else if(c.checked&&c.dir==='in')h='<div class="facts"><span>No customer record for this number yet</span></div>';
+  return h;
+}
+const headName=c=>`<div><h2>${c.customer?custLink(c.customer.id,c.customer.name):esc(c.dir==='out'&&!c.matches.length?fmt(c.phone):nameOf(c))}</h2>${c.dir==='out'&&!c.customer&&!c.matches.length?'':`<div class="mono">${esc(fmt(c.phone))}</div>`}</div>`;
+const recordBtn=c=>c.customer?`<a class="btn" style="text-align:center;text-decoration:none" href="#customer/${encodeURIComponent(c.customer.id)}">Open record</a>`:'';
+function cardIn(c){
+  return `<div class="pc in" data-id="${esc(c.id)}"><header><i class="dot"></i>Incoming call${lineName(c.line)?' · '+esc(lineName(c.line)):''}</header>${headName(c)}${facts(c)}
+  <div class="acts"><button class="btn ans" data-a="answer" ${c.busy?'disabled':''}>${c.busy?'Connecting':active()?(can('hold')?'Hold and answer':'End and answer'):'Answer'}</button>${can('decline')?'<button class="btn" data-a="decline">Voicemail</button>':''}${recordBtn(c)}</div></div>`;
+}
+function cardLive(c){
+  const label={dialing:'Calling',ringing:'Ringing',active:'On call',held:'On hold'}[c.state],up=c.start>0;
+  if(c.min)return `<div class="pc min" data-id="${esc(c.id)}"><strong>${esc(c.dir==='out'&&!c.customer?fmt(c.phone):nameOf(c))}</strong><span class="mono" data-clock="${esc(c.id)}">${clock(secsOf(c))}</span><button class="btn" data-a="min">Open</button><button class="btn end" data-a="hangup">End</button></div>`;
+  const b=(a,t,on,f)=>can(f)?`<button data-a="${a}" aria-pressed="${!!on}">${t}</button>`:'';
+  let panel='';
+  if(c.panel==='keys')panel=keypad('digit');
+  if(c.panel==='xfer')panel=`<div class="hits">${D.team.filter(t=>t.id!==D.agent.id).map(t=>`<button data-a="xfer" data-u="${esc(t.id)}"><span>${esc(t.name)}</span><small>${esc(t.status||'')}</small></button>`).join('')}</div><div style="display:flex;gap:8px"><input class="fld" id="xf${esc(c.id)}" data-f="xto" type="tel" placeholder="Or a phone number" aria-label="Transfer to a phone number" value="${esc(c.xto)}"><button class="btn" data-a="xfer">Send</button></div><label class="tg">Talk to them first<input class="sw" type="checkbox" data-f="announce" ${c.announce?'checked':''}></label>`;
+  return `<div class="pc" data-id="${esc(c.id)}"><header><i class="dot ${c.state==='held'?'h':''}"></i>${label}${up?` <span class="mono" data-clock="${esc(c.id)}">${clock(secsOf(c))}</span>`:''}${lineName(c.line)?`<span class="ln">${esc(lineName(c.line))}</span>`:''}<button class="ib" data-a="min" aria-label="Make smaller">–</button></header>${headName(c)}${facts(c)}
+  ${up?`<div class="ctl">${b('mute',c.muted?'Unmute':'Mute',c.muted,'mute')}${b('hold',c.state==='held'?'Resume':'Hold',c.state==='held','hold')}${b('keys','Keypad',c.panel==='keys','sendDigit')}${b('xferp','Transfer',c.panel==='xfer','transfer')}${b('record','Record',c.recording,'record')}</div>${panel}
+  <textarea class="fld" id="nt${esc(c.id)}" data-f="notes" placeholder="Notes, saved with the call" aria-label="Call notes">${esc(c.notes)}</textarea>`:''}
+  <div class="acts">${recordBtn(c)}<button class="btn end" data-a="hangup">${up?'Hang up':'Cancel'}</button></div></div>`;
+}
+function cardEnd(c){
+  const ask=!c.customer&&!c.matches.length;
+  return `<div class="pc" data-id="${esc(c.id)}"><header><i class="dot e"></i>Call ended · <span class="mono">${clock(c.secs)}</span><button class="ib" data-a="skip" aria-label="Close without saving">✕</button></header>${headName(c)}${c.customer?'':facts(c).replace('No customer record for this number yet','')}
+  ${ask?`<label class="sl">${dir&&dir.create?'Save as a new customer':'Who was it?'}<input class="fld" id="nm${esc(c.id)}" data-f="newName" placeholder="Name" autocomplete="off" value="${esc(c.newName)}"></label>`:''}
+  <div class="filters" role="group" aria-label="How did it go?">${OUTCOMES.map(o=>`<button class="chip ${c.outcome===o?'on':''}" aria-pressed="${c.outcome===o}" data-a="outcome" data-o="${o}">${o}</button>`).join('')}</div>
+  <textarea class="fld" id="nt${esc(c.id)}" data-f="notes" placeholder="Notes" aria-label="Call notes">${esc(c.notes)}</textarea>
+  <div class="acts"><button class="btn" data-a="skip">Skip</button><button class="btn go" data-a="save" ${c.busy?'disabled':''}>Save call</button></div></div>`;
+}
+function cardDial(){
+  const d=dialer,lines=D.numbers.filter(n=>n.status==='active');
+  return `<div class="pc" data-id="dialer"><header>New call<button class="ib" data-a="closeDial" aria-label="Close">✕</button></header>
+  <input class="fld" id="dlTo" type="text" inputmode="tel" autocomplete="off" placeholder="Name or phone number" aria-label="Name or phone number" value="${esc(d.to)}"><div class="hits" id="dlHits">${hits()}</div>
+  ${keypad('key')}
+  ${lines.length?`<label class="sl">Call from<select id="dlFrom">${lines.map(n=>opt(n.number,(n.label||lineName(n.number))+' '+fmt(n.number),d.from)).join('')}</select></label>`:''}
+  <button class="btn ans" data-a="dial">Call</button>
+  ${can('setAvailable')?`<label class="tg">Take incoming calls<input class="sw" type="checkbox" id="dlAvail" ${D.agent.available!==false?'checked':''}></label>`:''}</div>`;
+}
+const hits=()=>(dialer.hits||[]).slice(0,6).map(p=>`<button data-a="pick" data-m="${esc(p.id)}"><span>${esc(p.name)}</span><small class="mono">${esc(fmt(p.phone))}</small></button>`).join('');
+function dock(){
+  const el=$('#dock'),f=document.activeElement,keep=f&&el.contains(f)&&f.id?[f.id,f.selectionStart,f.selectionEnd]:null,y=el.scrollTop;
+  el.innerHTML=(dialer?cardDial():'')+live.map(c=>c.state==='incoming'?'':c.state==='ended'?cardEnd(c):cardLive(c)).join('')+live.filter(c=>c.state==='incoming').map(cardIn).join('');
+  document.body.classList.toggle('on-call',!!el.innerHTML);
+  el.scrollTop=live.some(c=>c.state==='incoming')?el.scrollHeight:y;
+  if(keep){const n=document.getElementById(keep[0]);if(n){n.focus();try{n.setSelectionRange(keep[1],keep[2])}catch(e){}}}
+}
+function openDialer(to=''){
+  const def=D.settings&&D.settings.callerId;
+  dialer={to,from:def||(D.numbers.find(n=>n.status==='active')||{}).number,hits:[]};dock();const i=$('#dlTo');i.focus();i.setSelectionRange(to.length,to.length);
+}
+let dq=0;
+async function dialType(v){
+  dialer.to=v;dialer.picked=null;const q=++dq;
+  const r=v.trim().length>1&&/[a-z]/i.test(v)?await dirCall('search',v.trim()):[];
+  if(dialer&&q===dq){dialer.hits=(r||[]).filter(p=>p.phone);$('#dlHits').innerHTML=hits()}
+}
+function dialNow(){
+  const v=dialer.to.trim();
+  if(/[a-z]/i.test(v)){const h=dialer.hits||[];if(dialer.picked)return startCall(dialer.picked.phone,dialer.picked);if(h.length===1)return startCall(h[0].phone,h[0]);return say(h.length?'Pick a customer from the list':'No customer by that name. Enter a phone number.')}
+  startCall(v);
+}
+async function saveCall(c){
+  c.busy=true;dock();
+  try{
+    if(!c.customer&&c.newName&&dir&&dir.create)c.customer=await dir.create({name:c.newName.trim(),phone:c.phone});
+    if(can('saveCall'))await A.saveCall(c.id,{outcome:c.outcome,notes:c.notes,customerId:c.customer?c.customer.id:null,callerName:c.newName||c.callerName||''});
+    live=live.filter(x=>x!==c);dock();page(['calls','customer']);say('Call saved'+(c.customer?' to '+c.customer.name:''));
+  }catch(e){c.busy=false;dock();fail('Could not save the call',e)}
+}
+$('#dock').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=byId(live,b.closest('.pc').dataset.id);
+  if(a==='closeDial'){dialer=null;return dock()}
+  if(a==='key'){const i=$('#dlTo');dialType(i.value+b.dataset.k);i.value=dialer.to;return}
+  if(a==='pick'){const p=byId(dialer.hits,b.dataset.m);dialer.picked=p;dialer.to=p.name;dialer.hits=[];return startCall(p.phone,p)}
+  if(a==='dial')return dialNow();
+  if(!c)return;
+  if(a==='answer')answer(c);
+  if(a==='decline')run(c,'decline',[],'Could not send the call to voicemail');
+  if(a==='hangup')hangup(c);
+  if(a==='min'){c.min=!c.min;dock()}
+  if(a==='match'){c.customer=byId(c.matches,b.dataset.m);dock()}
+  if(a==='mute')run(c,'mute',[!c.muted],'Could not change mute',()=>c.muted=!c.muted);
+  if(a==='hold'){const on=c.state!=='held';(on?Promise.resolve(true):clearLine()).then(ok=>ok&&run(c,'hold',[on],'Could not change hold',()=>c.state=on?'held':'active'))}
+  if(a==='record')run(c,'record',[!c.recording],'Could not change recording',()=>c.recording=!c.recording);
+  if(a==='keys'||a==='xferp'){const p=a==='keys'?'keys':'xfer';c.panel=c.panel===p?'':p;dock()}
+  if(a==='digit')run(c,'sendDigit',[b.dataset.k],'Could not send that key');
+  if(a==='xfer'){const u=b.dataset.u,to=u?'':norm(c.xto);if(!u&&to.length<3)return say('Pick a teammate or enter a phone number');
+    const who=u?byId(D.team,u).name:fmt(to);run(c,'transfer',[{userId:u||null,to:to||null,announce:!!c.announce}],'Could not transfer the call',()=>{c.panel='';say(c.announce?'Calling '+who+' first':'Call sent to '+who)})}
+  if(a==='outcome'){c.outcome=c.outcome===b.dataset.o?'':b.dataset.o;dock()}
+  if(a==='skip'){live=live.filter(x=>x!==c);dock()}
+  if(a==='save')saveCall(c);
+});
+$('#dock').addEventListener('input',e=>{
+  if(e.target.id==='dlTo')return dialType(e.target.value);
+  const f=e.target.dataset.f,c=f&&byId(live,e.target.closest('.pc').dataset.id);if(c)c[f]=e.target.type==='checkbox'?e.target.checked:e.target.value});
+$('#dock').addEventListener('change',async e=>{
+  if(e.target.id==='dlFrom')dialer.from=e.target.value;
+  if(e.target.id==='dlAvail'){const on=e.target.checked;try{await A.setAvailable(on);D.agent.available=on;chrome()}catch(x){e.target.checked=!on;fail('Could not change that',x)}}});
+$('#dock').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dlTo'){e.preventDefault();dialNow()}if(e.key==='Escape'&&dialer){dialer=null;dock();$('#callBtn').focus()}});
+$('#callBtn').onclick=()=>{if(dialer){dialer=null;dock()}else openDialer()};
+/* Any phone number in the app calls from here; without a phone service it stays a normal tel: link */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-call]');if(!t||!A||status.state==='offline')return;
+  e.preventDefault();const id=t.dataset.cust;startCall(t.dataset.call,id?await dirCall('get',id):null)});
+
+/* ---------- pages ---------- */
+const box=k=>$(`[data-ph="${k}"]`);
+const viewNow=()=>location.hash.slice(1).split('/');
+const PAGES={calls:pageCalls,numbers:pageNumbers,campaigns:pageCampaigns,settings:pageSettings,customer:pageCustomer};
+const ROUTE={phone:'calls','ph-numbers':'numbers','ph-campaigns':'campaigns','ph-settings':'settings',customer:'customer'};
+function page(only){
+  const k=ROUTE[viewNow()[0]];if(!k||(only&&!only.includes(k)))return;
+  if(k!=='customer'&&(!A||status.state==='offline'))return box(k).innerHTML=`<div class="empty">${A?'The phone is offline. '+esc(failed):'No phone service is connected yet. Calls, numbers and call settings show up here once it is.'}</div>`;
+  if(k!=='customer'&&!D.settings)return box(k).innerHTML='<div class="empty">Connecting to the phone service…</div>';
+  PAGES[k]();
+}
+const kpi=(l,v,s)=>`<div class="card kpi"><div class="lb">${l}</div><div class="v">${v}</div>${s?`<div class="d sm">${esc(s)}</div>`:''}</div>`;
+const pc=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+const stack=s=>`<div style="display:flex;flex-direction:column;gap:18px">${s}</div>`;
+let cf='All';
+const RES={answered:['ok','Answered'],missed:['bd','Missed'],voicemail:['wa','Voicemail'],no_answer:['sd','No answer']};
+const callRow=c=>{const r=RES[c.result]||['sd',c.result];return `<tr><td class="mono">${esc(when(c.at))}</td><td>${c.customerId?custLink(c.customerId,c.name):esc(c.name||'Unknown')}</td><td>${telLink(c.phone,c.name)}</td><td>${c.dir==='in'?esc(lineName(c.number)):'Outgoing'}</td><td class="n">${c.seconds?clock(c.seconds):'—'}</td><td>${needsCall(c)||!c.outcome?st(r[0],r[1]):st('ok',c.outcome)}</td><td><button class="btn" data-a="call" data-id="${esc(c.id)}">Details</button></td></tr>`};
+const callTable=rows=>`<div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Caller</th><th>Phone</th><th>Came in on</th><th class="n">Length</th><th>Result</th><th></th></tr></thead><tbody>${rows.map(callRow).join('')}</tbody></table></div>`;
+function pageCalls(){
+  const T=D.calls.filter(c=>c.dir==='in'),ans=T.filter(c=>c.result==='answered'),need=D.calls.filter(needsCall);
+  const F={All:()=>1,'To return':needsCall,Incoming:c=>c.dir==='in',Outgoing:c=>c.dir==='out',Voicemail:c=>c.result==='voicemail'};
+  const rows=D.calls.filter(F[cf]);
+  box('calls').innerHTML=stack(`<div class="phead"><div class="filters">${Object.keys(F).map(f=>`<button class="chip ${f===cf?'on':''}" data-a="cf" data-k="${f}">${f}</button>`).join('')}</div>${demo?'<button class="btn" data-a="test">Try an incoming call</button>':'<span></span>'}</div>
+  <div class="grid g4">${kpi('Incoming calls',T.length)}${kpi('Answered',pc(ans.length,T.length))}${kpi('Calls to return',need.length)}${kpi('Average length',ans.length?clock(ans.reduce((a,c)=>a+c.seconds,0)/ans.length):'—')}</div>
+  <div class="card">${rows.length?callTable(rows):'<div class="empty">No calls here.</div>'}</div>${demo?'<p class="note">Sample data</p>':''}`);
+}
+const routeName=r=>{if(!r||r==='voicemail')return 'Voicemail';const [k,id]=r.split(':');const x=byId(k==='group'?D.settings.groups:D.team,id);return x?x.name:'Not set'};
+const routeOpts=r=>D.settings.groups.map(g=>opt('group:'+g.id,g.name,r)).join('')+D.team.map(t=>opt('user:'+t.id,t.name,r)).join('')+opt('voicemail','Voicemail',r);
+const campOpts=id=>opt('','No campaign',id||'')+D.campaigns.map(c=>opt(c.id,c.name,id)).join('');
+function pageNumbers(){
+  const S={active:['ok','Active'],porting:['cy','Moving over'],off:['sd','Off']};
+  box('numbers').innerHTML=stack(`<div class="phead"><p class="note">${plural(D.numbers.length,'number')}</p><div class="acts">${can('portNumber')?'<button class="btn" data-a="port">Move a number here</button>':''}${can('buyNumber')&&can('searchNumbers')?'<button class="btn go" data-a="buy">Get a number</button>':''}</div></div>
+  <div class="card">${D.numbers.length?`<div class="scroll"><table class="stack"><thead><tr><th>Number</th><th>Label</th><th>Campaign</th><th>Rings</th><th class="n">Calls</th><th class="n">Answered</th><th>Status</th><th></th></tr></thead><tbody>${D.numbers.map(n=>{const c=byId(D.campaigns,n.campaignId),s=S[n.status]||S.off,loose=n.status==='active'&&!c&&norm(n.number)!==norm(D.settings.callerId);return `<tr><td class="mono">${esc(fmt(n.number))}</td><td>${esc(n.label||'—')}</td><td>${c?esc(c.name):'—'}</td><td>${esc(routeName(n.route))}</td><td class="n">${n.calls||0}</td><td class="n">${pc(n.answered,n.calls)}</td><td>${loose?st('wa','No campaign'):st(s[0],s[1])}</td><td>${can('updateNumber')?`<button class="btn" data-a="num" data-id="${esc(n.id)}">Edit</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No numbers yet. Get a new one, or move one you already own.</div>'}</div>`);
+  syncTracking();
+}
+function pageCampaigns(){
+  box('campaigns').innerHTML=stack(`<div class="phead"><p class="note">Each campaign gets its own number, so every call shows where it came from.</p>${can('saveCampaign')?'<button class="btn go" data-a="camp">New campaign</button>':'<span></span>'}</div>
+  <div class="card">${D.campaigns.length?`<div class="scroll"><table class="stack"><thead><tr><th>Campaign</th><th>Channel</th><th>Numbers</th><th class="n">Calls</th><th class="n">Answered</th><th class="n">Booked</th><th>Status</th><th></th></tr></thead><tbody>${D.campaigns.map(c=>{const N=D.numbers.filter(n=>n.campaignId===c.id),t=f=>N.reduce((a,n)=>a+(n[f]||0),0);return `<tr><td>${esc(c.name)}</td><td>${esc(c.channel)}</td><td class="mono">${N.map(n=>esc(fmt(n.number))).join('<br>')||'—'}</td><td class="n">${t('calls')}</td><td class="n">${pc(t('answered'),t('calls'))}</td><td class="n">${t('booked')}</td><td>${N.length?c.status==='on'?st('ok','Running'):st('sd','Paused'):st('wa','Needs a number')}</td><td>${can('saveCampaign')?`<button class="btn" data-a="camp" data-id="${esc(c.id)}">Edit</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No campaigns yet.</div>'}</div>`);
+}
+/* In the sample app the Marketing tab's tracking table follows the numbers set up here */
+function syncTracking(){if(!demo||!$('#tnTable'))return;$('#tnTable').innerHTML=D.numbers.filter(n=>n.status!=='off').map(n=>{const c=byId(D.campaigns,n.campaignId),ok=c||norm(n.number)===norm(D.settings.callerId);return `<tr><td class="mono">${esc(fmt(n.number))}</td><td>${esc(c?c.name:n.label||'Not assigned')}</td><td class="n">${n.calls||0}</td><td class="n">${n.answered||0}</td><td class="n">${n.booked||0}</td><td>${ok?st('ok','Mapped'):st('wa','Unmapped')}</td></tr>`}).join('')}
+
+/* ---------- call settings ---------- */
+let draft=null;
+const DAYN={mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
+const dirty=()=>!!draft&&JSON.stringify(draft)!==JSON.stringify(D.settings);
+const tog=(k,t,s,v)=>`<div class="toggle"><span>${t}${s?`<small>${s}</small>`:''}</span><input class="sw" type="checkbox" data-s="${k}" aria-label="${t}" ${v?'checked':''}></div>`;
+function pageSettings(){
+  if(!dirty())draft=clone(D.settings);const s=draft;
+  box('settings').innerHTML=stack(`<div class="grid g2">
+  <div class="card"><h3>Business hours</h3><div class="hrs">${Object.keys(DAYN).map(d=>{const h=s.hours[d];return `<label><input type="checkbox" data-day="${d}" ${h?'checked':''}>${DAYN[d]}</label>${h?`<input class="fld" type="time" data-hr="${d}.0" value="${h[0]}" aria-label="${DAYN[d]} opens"><input class="fld" type="time" data-hr="${d}.1" value="${h[1]}" aria-label="${DAYN[d]} closes">`:'<span class="cl">Closed</span>'}`}).join('')}</div>
+    <div class="set" style="margin-top:14px"><label class="fl">When closed<select data-s="afterHours.do">${opt('voicemail','Send to voicemail',s.afterHours.do)}${opt('forward','Forward to a phone',s.afterHours.do)}</select></label>${s.afterHours.do==='forward'?`<label class="fl">Forward to<input class="fld" type="tel" data-s="afterHours.to" value="${esc(fmt(s.afterHours.to))}"></label>`:''}</div></div>
+  <div class="card"><h3>Who rings</h3><div class="set">${s.groups.map((g,i)=>`<div class="grp2"><div class="frm"><label class="fl">Group name<input class="fld" data-s="groups.${i}.name" value="${esc(g.name)}"></label><label class="fl">Ring<select data-s="groups.${i}.mode">${opt('all','Everyone at once',g.mode)}${opt('order','One at a time',g.mode)}</select></label></div><div class="cks">${D.team.map(t=>`<label><input type="checkbox" data-g="${i}" data-u="${esc(t.id)}" ${g.members.includes(t.id)?'checked':''}>${esc(t.name)}</label>`).join('')}</div><label class="fl">Voicemail after<select data-s="groups.${i}.seconds" data-num>${[15,20,25,30,45,60].map(x=>`<option value="${x}" ${x===g.seconds?'selected':''}>${x} seconds</option>`).join('')}</select></label></div>`).join('')}<div><button class="btn" data-a="addGroup">Add a group</button></div></div></div>
+  <div class="card"><h3>Greetings</h3><div class="set"><label class="fl">Voicemail greeting<textarea class="fld" data-s="voicemail">${esc(s.voicemail)}</textarea></label></div>
+    ${tog('missedText.on','Text back missed calls','Follows your message rules and quiet hours',s.missedText.on)}${s.missedText.on?`<div class="set"><label class="fl">Text to send<textarea class="fld" data-s="missedText.body">${esc(s.missedText.body)}</textarea></label></div>`:''}</div>
+  <div class="card"><h3>Recording</h3>${tog('record','Record calls','',s.record)}${tog('recordNotice','Tell callers they are recorded','Some states require it, so leave this on unless your lawyer says otherwise',s.recordNotice)}${s.recordNotice?`<div class="set"><label class="fl">Notice<textarea class="fld" data-s="noticeText">${esc(s.noticeText)}</textarea></label></div>`:''}</div>
+  <div class="card"><h3>Outgoing calls</h3><div class="set"><label class="fl">Number customers see<select data-s="callerId">${D.numbers.filter(n=>n.status==='active').map(n=>opt(n.number,(n.label||lineName(n.number))+' '+fmt(n.number),s.callerId)).join('')}</select></label><label class="fl">Address for 911 calls<input class="fld" data-s="emergencyAddress" placeholder="Street, city, state, ZIP" value="${esc(s.emergencyAddress)}"></label></div>${tog('openRecord','Open the customer record when I answer','',s.openRecord!==false)}</div>
+  <div class="card"><h3>Blocked callers</h3>${s.blocked.length?s.blocked.map((b,i)=>`<div class="toggle"><span class="mono">${esc(fmt(b))}</span><button class="btn" data-a="unblock" data-i="${i}">Unblock</button></div>`).join(''):'<p class="note">Nobody is blocked.</p>'}<div style="display:flex;gap:8px;margin-top:12px"><input class="fld" id="blk" type="tel" placeholder="Phone number" aria-label="Phone number to block"><button class="btn" data-a="block">Block</button></div></div>
+  <div class="card"><h3>This computer</h3><div class="set"><label class="fl">Microphone<select id="dvMic"><option value="">System default</option></select></label><label class="fl">Speaker<select id="dvSpk"><option value="">System default</option></select></label></div>
+    <div class="toggle"><span>Ring out loud</span><input class="sw" type="checkbox" id="dvRing" aria-label="Ring out loud" ${prefs.silent?'':'checked'}></div><div class="toggle"><span>Desktop alerts<small>Shows calls when Sandstorm is in another tab</small></span><input class="sw" type="checkbox" id="dvNote" aria-label="Desktop alerts" ${prefs.notify?'checked':''}></div></div>
+  </div><div class="savebar" id="svBar" ${dirty()?'':'hidden'}><span>Unsaved changes</span><button class="btn" data-a="undoSet">Undo</button><button class="btn go" data-a="saveSet">Save</button></div>`);
+  fillDevices();
+}
+async function fillDevices(ask){
+  const m=navigator.mediaDevices;if(!m||!m.enumerateDevices)return;
+  try{if(ask){const s=await m.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}
+    const L=(await m.enumerateDevices()).filter(d=>d.deviceId);
+    [['#dvMic','audioinput','mic'],['#dvSpk','audiooutput','speaker']].forEach(([q,k,p])=>{const e=$(q);if(!e)return;const l=L.filter(d=>d.kind===k&&d.deviceId!=='default');
+      e.innerHTML=opt('','System default',prefs[p]||'')+l.map((d,i)=>opt(d.deviceId,d.label||(k==='audioinput'?'Microphone ':'Speaker ')+(i+1),prefs[p])).join('')+(L.some(d=>d.label)?'':opt('ask','Find my devices…',''))})}
+  catch(e){if(ask)say('The browser blocked the microphone. Allow it in the address bar, then try again.')}
+}
+const put=(o,path,v)=>{const k=path.split('.');const l=k.pop();k.reduce((a,x)=>a[x],o)[l]=v};
+box('settings').addEventListener('input',e=>{
+  const t=e.target,k=t.dataset.s;
+  if(k&&t.type!=='checkbox'&&t.tagName!=='SELECT')put(draft,k,t.type==='tel'?norm(t.value):t.value);
+  if(t.dataset.hr)put(draft.hours,t.dataset.hr,t.value);
+  $('#svBar').hidden=!dirty()});
+box('settings').addEventListener('change',async e=>{
+  const t=e.target,k=t.dataset.s;
+  if(k&&t.type==='checkbox'){put(draft,k,t.checked);redraw(t)}
+  else if(k&&t.tagName==='SELECT'){put(draft,k,'num'in t.dataset?+t.value:t.value);redraw(t)}
+  if(t.dataset.day){draft.hours[t.dataset.day]=t.checked?['08:00','17:00']:null;redraw(t)}
+  if(t.dataset.g){const m=draft.groups[+t.dataset.g].members;t.checked?m.push(t.dataset.u):m.splice(m.indexOf(t.dataset.u),1);$('#svBar').hidden=!dirty()}
+  if(t.id==='dvMic'||t.id==='dvSpk'){if(t.value==='ask')return fillDevices(true);prefs[t.id==='dvMic'?'mic':'speaker']=t.value;savePrefs();setDevices()}
+  if(t.id==='dvRing'){prefs.silent=!t.checked;savePrefs();if(t.checked)beep()}
+  if(t.id==='dvNote'){let ok=!t.checked;if(t.checked&&'Notification'in window)ok=await Notification.requestPermission()==='granted';if(!ok){t.checked=false;say('The browser is blocking alerts for this site')}prefs.notify=t.checked;savePrefs()}});
+/* Settings redraw keeps your place: same control focused, same scroll */
+function redraw(t){const q=['s','day'].filter(k=>t.dataset[k]).map(k=>`[data-${k}="${t.dataset[k]}"]`)[0],y=scrollY;pageSettings();const n=q&&box('settings').querySelector(q);if(n)n.focus({preventScroll:true});scrollTo(0,y)}
+function checkSettings(s){
+  for(const d in s.hours){const h=s.hours[d];if(h&&(!h[0]||!h[1]||h[0]>=h[1]))return DAYN[d]+' needs a closing time after its opening time'}
+  if(s.afterHours.do==='forward'&&String(s.afterHours.to).replace(/\D/g,'').length<10)return 'Enter the phone to forward to when closed';
+  for(const g of s.groups){if(!g.name.trim())return 'Every group needs a name';if(!g.members.length)return g.name+' has nobody to ring'}
+  return '';
+}
+
+/* ---------- customer record ---------- */
+let custSeq=0;
+async function pageCustomer(){
+  const id=decodeURIComponent(viewNow()[1]||''),el=box('customer'),q=++custSeq;
+  if(el.dataset.id!==id){el.dataset.id=id;el.innerHTML='<div class="empty">Loading…</div>'}
+  const p=await dirCall('get',id);if(q!==custSeq)return;
+  if(!p){el.innerHTML='<div class="empty">No customer record here. <a class="who" href="#fd-customers">See all customers</a></div>';return}
+  const calls=D.calls.filter(c=>c.customerId===p.id||(!c.customerId&&p.phone&&norm(c.phone)===norm(p.phone))).concat(p.calls||[]),open=p.open||[];
+  el.innerHTML=stack(`<div class="custhd"><div><h2>${esc(p.name)}</h2><p class="note">${esc([p.address||p.city,p.source?'Found you through '+p.source:''].filter(Boolean).join(' · '))}</p></div><div class="acts">${p.phone?`<a class="btn tel" href="tel:${esc(norm(p.phone))}" data-call="${esc(norm(p.phone))}" data-cust="${esc(p.id)}">${esc(fmt(p.phone))}</a>`:''}</div></div>
+  <div class="grid g4">${kpi('Lifetime value',p.value==null?'—':money(p.value))}${kpi('Jobs',p.jobs==null?'—':p.jobs)}${kpi('Calls',calls.length)}${kpi('Open work',open.length)}</div>
+  ${(p.tags||[]).length?`<p class="note">${esc(p.tags.join(', '))}</p>`:''}
+  ${open.length?`<div class="card"><h3>Open work</h3><div class="health">${open.map(o=>`<div><span>${esc(o.label)}</span><span class="mono">${o.amount?money(o.amount):'—'}</span></div>`).join('')}</div></div>`:''}
+  <div class="card"><h3>Calls</h3>${calls.length?callTable(calls):'<div class="empty">No calls yet.</div>'}</div>
+  <div class="card"><h3>History</h3>${(p.history||[]).length?`<div class="tl">${p.history.map(h=>`<div class="${h.kind||'f'}"><time>${esc(h.when)}</time>${esc(h.text)}</div>`).join('')}</div>`:'<div class="empty">Nothing recorded yet.</div>'}</div>`);
+}
+
+/* ---------- pop-up forms ---------- */
+let submit=null,back=null;
+function modal(html,onSubmit){back=back||document.activeElement;submit=onSubmit||null;$('#phBody').innerHTML=html;$('#phModal').hidden=false;document.querySelector('.app').inert=true;($('#phBody').querySelector('input:not([type=radio]),select,button')||$('#phModal .mx')).focus()}
+function closeModal(){if($('#phModal').hidden)return;$('#phModal').hidden=true;document.querySelector('.app').inert=false;submit=null;$('#phBody').innerHTML='';if(back&&back.isConnected)back.focus();back=null}
+const form=(title,body,btn,extra='')=>`<form novalidate><h2 id="phTitle">${esc(title)}</h2>${body}<p class="err" role="alert"></p><div class="acts"><button class="btn go">${btn}</button><button type="button" class="btn" data-a="close">Cancel</button>${extra}</div></form>`;
+const fl=(name,label,v='',o='')=>`<label class="fl ${o.includes('full')?'full':''}">${label}<input class="fld" name="${name}" value="${esc(v)}" ${o.replace('full','')}></label>`;
+$('#phModal').addEventListener('submit',async e=>{
+  e.preventDefault();if(!submit)return;const f=e.target,b=f.querySelector('.btn.go'),err=f.querySelector('.err'),fn=submit;b.disabled=true;err.textContent='';
+  try{const m=await fn(Object.fromEntries(new FormData(f)),f);if(submit===fn){closeModal();page();if(m)say(m)}}catch(x){err.textContent=(x&&x.message)||'That did not save. Try again.';b.disabled=false}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dock').contains(e.target))closeModal()});
+$('#phModal').addEventListener('click',e=>{if(e.target.id==='phModal')return closeModal();const b=e.target.closest('[data-a]');if(b)act(b)});
+document.querySelectorAll('[data-ph]').forEach(x=>x.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b)}));
+const need=(ok,m)=>{if(!ok)throw new Error(m)};
+const upsert=(l,r)=>{const i=l.findIndex(x=>x.id===r.id);i<0?l.push(r):l[i]=r};
+/* Two campaigns never share a number: saving a campaign moves its ticked numbers over and lets the others go */
+async function saveNumber(id,patch){const r=await A.updateNumber(id,patch);upsert(D.numbers,r||Object.assign({},byId(D.numbers,id),patch))}
+function act(b){
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='close')closeModal();
+  if(a==='cf'){cf=b.dataset.k;pageCalls()}
+  if(a==='test')A.test();
+  if(a==='call')showCall(id);
+  if(a==='num')editNumber(byId(D.numbers,id));
+  if(a==='buy')getNumber();
+  if(a==='port')modal(form('Move a number here',`<p class="note">Copy these from your current phone bill. The number keeps working with your old company until the move is done.</p><div class="frm">${fl('number','Phone number','','type="tel"')}${fl('carrier','Current phone company')}${fl('account','Account number')}${fl('pin','Transfer PIN','','autocomplete="off"')}${fl('name','Name on the account','','full')}${fl('address','Service address','','full')}</div>`,'Start the move'),async v=>{
+    need(norm(v.number).length>=11,'Enter the full phone number');need(v.carrier.trim()&&v.account.trim()&&v.name.trim()&&v.address.trim(),'Everything except the PIN is required');v.number=norm(v.number);
+    upsert(D.numbers,await A.portNumber(v));return 'Move started for '+fmt(v.number)});
+  if(a==='camp')editCampaign(id?byId(D.campaigns,id):null);
+  if(a==='release'){const n=byId(D.numbers,id);modal(form('Release '+fmt(n.number)+'?',`<p>Calls to this number stop right away, and you may not be able to get it back.${n.calls?' It took '+plural(n.calls,'call')+' in the last 30 days.':''}</p>`,'Release number'),async()=>{await A.releaseNumber(id);D.numbers=D.numbers.filter(x=>x.id!==id);return fmt(n.number)+' released'});$('#phBody .btn.go').className='btn end go';$('#phBody [type=button]').focus()}
+  if(a==='addGroup'){draft.groups.push({id:'g'+Date.now(),name:'New group',mode:'all',members:[],seconds:25});const y=scrollY;pageSettings();scrollTo(0,y);const g=box('settings').querySelector(`[data-s="groups.${draft.groups.length-1}.name"]`);g.focus();g.select()}
+  if(a==='unblock'){draft.blocked.splice(+b.dataset.i,1);pageSettings()}
+  if(a==='block'){const v=norm($('#blk').value);if(v.replace(/\D/g,'').length<10)return say('Enter the full phone number');if(!draft.blocked.includes(v))draft.blocked.push(v);const y=scrollY;pageSettings();scrollTo(0,y)}
+  if(a==='undoSet'){draft=null;pageSettings()}
+  if(a==='saveSet')saveSettings(b);
+}
+async function saveSettings(b){
+  const m=checkSettings(draft);if(m)return say(m);
+  if(!can('saveSettings'))return say('This phone service does not support changing settings here');
+  b.disabled=true;const sent=clone(draft);
+  try{const r=await A.saveSettings(sent);D.settings=r||sent;draft=null;page();say('Call settings saved')}catch(e){b.disabled=false;fail('Could not save the settings',e)}
+}
+function editNumber(n){
+  modal(form(fmt(n.number),`<div class="frm">${fl('label','Label',n.label)}<label class="fl">Campaign<select name="campaignId">${campOpts(n.campaignId)}</select></label><label class="fl">Rings<select name="route">${routeOpts(n.route)}</select></label><label class="fl">Status<select name="status" ${n.status==='porting'?'disabled':''}>${n.status==='porting'?opt('porting','Moving over','porting'):opt('active','Active',n.status)+opt('off','Off',n.status)}</select></label>${fl('whisper','Say to whoever answers, before the caller is connected',n.whisper,'full placeholder="Call from the winter postcard"')}</div>`,'Save',can('releaseNumber')?`<button type="button" class="btn no" data-a="release" data-id="${esc(n.id)}">Release number</button>`:''),
+    async v=>{await saveNumber(n.id,Object.assign(v,{campaignId:v.campaignId||null}));syncTracking();return fmt(n.number)+' saved'});
+}
+function getNumber(){
+  let found=[];
+  modal(form('Get a number',`<div class="frm"><label class="fl">Type<select id="gnT"><option value="local">Local</option><option value="tollfree">Toll-free</option></select></label><label class="fl">Area code<span style="display:flex;gap:8px"><input class="fld" id="gnA" inputmode="numeric" maxlength="3" placeholder="480"><button type="button" class="btn" id="gnF">Find</button></span></label></div><div class="pick opts" id="gnL"><p class="note">Enter an area code to see open numbers.</p></div><div class="frm">${fl('label','Label','','placeholder="Spring mailer"')}<label class="fl">Campaign<select name="campaignId">${campOpts()}</select></label><label class="fl full">Rings<select name="route">${routeOpts('group:'+(D.settings.groups[0]||{}).id)}</select></label></div>`,'Get this number'),
+    async v=>{need(v.number,'Pick a number first');upsert(D.numbers,await A.buyNumber({number:v.number,label:v.label.trim(),campaignId:v.campaignId||null,route:v.route}));syncTracking();return fmt(v.number)+' is ready to use'});
+  const find=async()=>{
+    const type=$('#gnT').value,area=$('#gnA').value.trim(),L=$('#gnL');if(type==='local'&&!/^\d{3}$/.test(area)){L.innerHTML='<p class="err">Enter a 3-digit area code</p>';return}
+    L.innerHTML='<p class="note">Looking…</p>';
+    try{found=await A.searchNumbers({area:type==='local'?area:'',type});if(!L.isConnected)return;L.innerHTML=found.length?found.map((n,i)=>`<label><input type="radio" name="number" value="${esc(n.number)}" ${i?'':'checked'}><span class="mono">${esc(fmt(n.number))}</span><span class="note" style="margin-left:auto">${esc([n.place,n.monthly!=null?'$'+(+n.monthly).toFixed(2)+' a month':''].filter(Boolean).join(' · '))}</span></label>`).join(''):'<p class="note">No open numbers there. Try another area code.</p>'}
+    catch(e){L.innerHTML=`<p class="err">${esc((e&&e.message)||'The search failed. Try again.')}</p>`}};
+  $('#gnF').onclick=find;$('#gnT').onchange=()=>{$('#gnA').disabled=$('#gnT').value!=='local';if($('#gnA').disabled)find()};
+  $('#gnA').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find()}});$('#gnA').focus();
+}
+function editCampaign(c){
+  const n=c||{name:'',channel:'Mailers',status:'on',start:'',end:'',swap:{on:false,match:''}},sw=n.swap||{};
+  const free=D.numbers.filter(x=>x.status!=='off'&&(!x.campaignId||(c&&x.campaignId===c.id))&&norm(x.number)!==norm(D.settings.callerId));
+  modal(form(c?c.name:'New campaign',`<div class="frm">${fl('name','Name',n.name,'placeholder="Spring mailer, Gilbert"')}<label class="fl">Channel<select name="channel">${[...new Set([...CHANNELS,n.channel])].map(x=>opt(x,x,n.channel)).join('')}</select></label>${fl('start','Starts',n.start,'type="date"')}${fl('end','Ends',n.end,'type="date"')}</div>
+  <div><p class="note" style="margin-bottom:4px">Numbers</p>${free.length?`<div class="cks">${free.map(x=>`<label><input type="checkbox" name="num" value="${esc(x.id)}" ${c&&x.campaignId===c.id?'checked':''}><span class="mono">${esc(fmt(x.number))}</span></label>`).join('')}</div>`:'<p class="note">Every number is in use. Get a new one from the Numbers tab, then add it here.</p>'}</div>
+  <div class="toggle"><span>Show this number on the website<small>Visitors from this campaign see it in place of your main number</small></span><input class="sw" type="checkbox" name="swap" aria-label="Show this number on the website" ${sw.on?'checked':''}></div>
+  ${fl('match','Website visitors from this campaign have this in the link',sw.match,'placeholder="utm_campaign=spring-mailer"')}
+  <div class="toggle"><span>Running</span><input class="sw" type="checkbox" name="on" aria-label="Running" ${n.status==='on'?'checked':''}></div>`,c?'Save':'Create campaign'),async(v,f)=>{
+    need(v.name.trim(),'Give the campaign a name');need(!v.start||!v.end||v.start<=v.end,'The end date is before the start date');need(!v.swap||v.match.trim(),'Add the link text that marks these website visitors');
+    const r=await A.saveCampaign({id:c?c.id:undefined,name:v.name.trim(),channel:v.channel,start:v.start,end:v.end,status:v.on?'on':'off',swap:{on:!!v.swap,match:v.match.trim()}});upsert(D.campaigns,r);
+    const want=[...f.querySelectorAll('[name=num]:checked')].map(x=>x.value);
+    for(const x of free){const cid=want.includes(x.id)?r.id:null;if((x.campaignId||null)!==cid)await saveNumber(x.id,{campaignId:cid})}
+    syncTracking();return r.name+' saved'});
+}
+async function showCall(id){
+  let c=byId(D.calls,id);if(!c){const p=await dirCall('get',decodeURIComponent(viewNow()[1]||''));c=p&&byId(p.calls||[],id);if(!c)return}
+  const r=RES[c.result]||['sd',c.result],edit=can('saveCall')&&byId(D.calls,id);
+  const body=`<dl class="kv"><dt>Phone</dt><dd>${telLink(c.phone,c.name)}</dd><dt>When</dt><dd>${esc(when(c.at))}</dd><dt>${c.dir==='in'?'Came in on':'Called from'}</dt><dd>${esc(lineName(c.number)||'—')}</dd><dt>Result</dt><dd>${st(r[0],r[1])}${c.seconds?' <span class="mono">'+clock(c.seconds)+'</span>':''}</dd>${c.by?`<dt>${c.dir==='in'?'Answered by':'Called by'}</dt><dd>${esc(c.by)}</dd>`:''}${c.customerId?`<dt>Record</dt><dd>${custLink(c.customerId,'Open customer')}</dd>`:''}</dl>
+  ${c.transcript?`<div class="draft">${esc(c.transcript)}</div>`:''}<div id="recBox"></div>`;
+  if(edit)modal(form(c.name||'Unknown caller',body+`<label class="fl">Outcome<select name="outcome">${opt('','Not set',c.outcome||'')}${OUTCOMES.map(o=>opt(o,o,c.outcome)).join('')}</select></label><label class="fl">Notes<textarea class="fld" name="notes">${esc(c.notes)}</textarea></label>`,'Save'),async v=>{await A.saveCall(id,{outcome:v.outcome,notes:v.notes,customerId:c.customerId||null,callerName:c.name||''});return 'Call saved'});
+  else modal(`<h2 id="phTitle">${esc(c.name||'Unknown caller')}</h2>${body}${c.notes?`<p>${esc(c.notes)}</p>`:''}`);
+  if(c.recording&&can('recordingUrl'))try{const u=await A.recordingUrl(id),b=$('#recBox');if(b)b.innerHTML=u?`<audio controls preload="none" src="${esc(u)}" style="width:100%"></audio>`:'<p class="note">The recording plays here in the live app.</p>'}catch(e){const b=$('#recBox');if(b)b.innerHTML='<p class="note">The recording is not available.</p>'}
+}
+$('#phModal').addEventListener('click',e=>{if(e.target.closest('.who,.tel'))closeModal()},true);
+addEventListener('hashchange',()=>page());
+addEventListener('beforeunload',e=>{if(live.some(c=>c.state==='active'||c.state==='held'))e.preventDefault()});
+
+window.SandstormPhone={connect,emit,setDirectory(d){dir=d;page(['customer'])},call:startCall,openDialer,norm,fmt,telLink,custLink};
+
+/* ---------- sample app only: customers and a pretend phone service ---------- */
+function demoDirectory(){
+  const L=window.SS_PEOPLE.map(p=>Object.assign({},p));
+  return {lookup:async p=>L.filter(x=>norm(x.phone)===norm(p)),search:async q=>L.filter(x=>x.name.toLowerCase().includes(q.toLowerCase())),get:async id=>byId(L,id)||null,
+    create:async o=>{const p={id:'C-'+(5000+L.length),name:o.name,phone:o.phone,city:'',tags:['New'],jobs:0,value:0,open:[],history:[{when:'Today',text:'Added from a phone call',kind:'m'}]};L.push(p);return p}};
+}
+function demoAdapter(){
+  const ago=m=>new Date(Date.now()-m*6e4).toISOString(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const SETTINGS={hours:{mon:['07:00','18:00'],tue:['07:00','18:00'],wed:['07:00','18:00'],thu:['07:00','18:00'],fri:['07:00','18:00'],sat:['08:00','14:00'],sun:null},afterHours:{do:'voicemail',to:''},
+    groups:[{id:'office',name:'Office',mode:'all',members:['jess','marco'],seconds:20},{id:'oncall',name:'On call',mode:'order',members:['karen','jess'],seconds:30}],
+    voicemail:"You've reached Summit Comfort. Leave your name, number and what's going on, and we'll call you right back.",missedText:{on:false,body:"Hi, it's Summit Comfort. Sorry we missed your call. How can we help?"},
+    record:true,recordNotice:true,noticeText:'This call may be recorded for quality.',callerId:'+15550142290',emergencyAddress:'1200 E Main St, Mesa, AZ 85203',openRecord:true,blocked:[]};
+  const team=[{id:'you',name:'You',status:'Online'},{id:'jess',name:'Jess Ortiz',status:'Online'},{id:'marco',name:'Marco Diaz',status:'Off today'},{id:'karen',name:'Karen Liu',status:'Online'}];
+  const C=[['lsa','Local Services ads','Google Local Services'],['gads','Google Ads search','Google Ads search'],['gbp','Google Business Profile','Google Business Profile'],['meta','Meta ads','Meta'],['tv','TV, local morning spot','TV']].map(c=>({id:c[0],name:c[1],channel:c[2],status:'on',start:'2026-10-01',end:'',swap:{on:c[0]==='gads',match:c[0]==='gads'?'utm_source=google':''}}));
+  const N=[['+15550142290','Main line',null,92,81,38],['+15552010001','Local Services','lsa',58,51,31],['+15552010002','Google Ads','gads',61,52,24],['+15552010003','Google profile','gbp',33,26,12],['+15552010004','Meta','meta',14,11,5],['+15552010005','TV spot','tv',12,9,4],['+15553100092','','',14,9,3]].map((n,i)=>({id:'n'+i,number:n[0],label:n[1],type:'local',status:'active',campaignId:n[2]||null,route:'group:office',whisper:'',monthly:1.15,calls:n[3],answered:n[4],booked:n[5]}));
+  const K=(m,dir,phone,name,customerId,number,seconds,result,by,outcome,notes,x={})=>Object.assign({id:'k'+m,at:ago(m),dir,phone,name,customerId,number,seconds,result,by,outcome,notes,recording:result==='answered'},x);
+  const calls=[K(18,'in','+15554481290','','','+15550142290',0,'missed','','',''),K(41,'in','+15556401193','Tasha Green','C-4120','+15552010002',242,'answered','Jess Ortiz','Booked','AC not cooling. Booked Thursday morning.'),K(66,'in','+15559034471','Mia Torres','C-4140','+15552010003',31,'voicemail','','','',{recording:true,transcript:'Hi, this is Mia Torres. My heat pump is making a grinding noise. Could someone call me back today?'}),K(97,'out','+15557225310','Hector Vance','C-3890','+15550142290',0,'no_answer','Jess Ortiz','',''),K(150,'in','+15552087731','','','+15553100092',74,'answered','Jess Ortiz','Question','Asked what a tune-up costs.'),K(1500,'in','+15556203358','Linda Park','C-3977','+15552010001',140,'answered','Marco Diaz','Estimate','Wants to compare the two water heater options.'),K(1720,'out','+15553772201','Carla Ruiz','C-4088','+15550142290',185,'answered','Jess Ortiz','Booked','Confirmed install start time.')];
+  const TESTS=[['+15556203358','+15552010001',''],['+15557713046','+15552010002','GILBERT AZ'],['+15552226140','+15550142290','']];
+  let t=0;const open={};
+  const log=(c,result)=>emit('call.logged',{id:c.id,at:c.at,dir:c.dir,phone:c.phone,name:c.name||'',customerId:c.customerId||'',number:c.number,seconds:c.start?Math.round((Date.now()-c.start)/1000):0,result,by:result==='answered'||c.dir==='out'?'You':'',outcome:'',notes:'',recording:false});
+  const finish=(id,reason,result)=>{const c=open[id];if(!c)return;clearTimeout(c.timer);delete open[id];log(c,result||(c.start?'answered':c.dir==='out'?'no_answer':'missed'));emit('call.ended',{id,reason})};
+  const up=id=>{const c=open[id];if(!c)return;clearTimeout(c.timer);c.start=Date.now();emit('call.connected',{id});if(SETTINGS.record)emit('call.updated',{id,recording:true})};
+  const who=async c=>{const m=await dir.lookup(c.phone);if(m.length===1){c.name=m[0].name;c.customerId=m[0].id}};
+  const ok=async()=>{await wait(150)};
+  return {demo:true,
+    async load(){await wait(100);return {agent:{id:'you',name:'You',available:true},team,numbers:N,campaigns:C,settings:SETTINGS,calls}},
+    async dial(o){const c=open[o.id]={id:o.id,dir:'out',phone:o.to,number:o.from,at:ago(0)};await who(c);setTimeout(()=>open[o.id]&&emit('call.ringing',{id:o.id}),700);c.timer=setTimeout(()=>up(o.id),3200)},
+    async answer(id){await wait(250);up(id)},async hangup(id){finish(id,'hangup')},async decline(id){finish(id,'declined','voicemail')},
+    mute:ok,hold:ok,record:ok,sendDigit:ok,setAvailable:ok,setDevices:ok,
+    async transfer(id,o){await wait(200);if(!o.announce)setTimeout(()=>finish(id,'hangup'),400)},
+    async saveCall(id,o){await ok();const c=byId(D.calls,id);if(!c)return;const p=o.customerId&&await dir.get(o.customerId);emit('call.logged',Object.assign({},c,{outcome:o.outcome,notes:o.notes,customerId:o.customerId||'',name:p?p.name:o.callerName||c.name}))},
+    async recordingUrl(){return ''},
+    async searchNumbers(o){await wait(400);const a=o.type==='tollfree'?'833':o.area;return [201,214,238,267].map((x,i)=>({number:'+1'+a+'555'+String(x*7+(+a%90)+i).padStart(4,'0'),place:o.type==='tollfree'?'Toll-free':'',monthly:o.type==='tollfree'?2.15:1.15}))},
+    async buyNumber(o){await wait(400);return Object.assign({id:'n'+Date.now(),type:'local',status:'active',whisper:'',monthly:1.15,calls:0,answered:0,booked:0},o)},
+    async portNumber(o){await wait(400);return {id:'n'+Date.now(),number:o.number,label:'From '+o.carrier,type:'local',status:'porting',campaignId:null,route:'group:office',whisper:'',calls:0,answered:0,booked:0}},
+    async updateNumber(id,p){await ok();return Object.assign({},byId(D.numbers,id),p)},releaseNumber:ok,
+    async saveCampaign(c){await ok();return Object.assign({},c,{id:c.id||'c'+Date.now()})},async saveSettings(s){await ok();return s},
+    test(){if(live.some(c=>c.state==='incoming'))return;const [from,to,callerName]=TESTS[t++%TESTS.length],id='in-'+Date.now(),c=open[id]={id,dir:'in',phone:from,number:to,at:ago(0),name:callerName};who(c);c.timer=setTimeout(()=>finish(id,'missed'),25000);emit('call.incoming',{id,from,to,callerName})}};
+}
+/* The live client app sets window.SS_LIVE and never shows the demo. It waits for a real adapter. */
+document.addEventListener('DOMContentLoaded',()=>{if(!A&&!window.SS_LIVE){dir=dir||demoDirectory();connect(demoAdapter()).then(syncTracking)}else page()});
 }
 </script>
 </body>
