@@ -36,7 +36,7 @@ nav a:hover{background:var(--p2);color:var(--tx)}
 nav a.on{background:var(--p3);color:var(--tx)}
 nav a i{width:9px;height:9px;border-radius:2px;flex:none;background:var(--ln2)}
 nav a.mk i{background:var(--cy)} nav a.fd i{background:var(--or)} nav a.lp i{background:var(--sd);border-radius:50%}
-nav a b{margin-left:auto;font:500 12px var(--mono);background:var(--or);color:#fff;border-radius:99px;padding:1px 8px}
+nav a b{margin-left:auto;font:500 12px var(--mono);background:#D93A34;color:#fff;border-radius:99px;padding:1px 8px}
 nav .sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 14px;padding-left:10px;border-left:1px solid var(--ln)}
 nav .sub a{min-height:36px;padding:7px 10px;font-size:14px}
 nav .sub.mk a.on{box-shadow:inset 2px 0 0 var(--cy)} nav .sub.fd a.on{box-shadow:inset 2px 0 0 var(--or)} nav .sub.ph a.on,nav .sub.se a.on{box-shadow:inset 2px 0 0 var(--tx)}
@@ -185,6 +185,7 @@ input[type=date]{background:var(--p2);border:1px solid var(--ln2);border-radius:
 .cv:hover{background:var(--p2);color:var(--tx)}
 .cv[aria-expanded=false]{transform:rotate(-90deg)}
 nav .sub.shut{display:none}
+nav .sub.fd+.eh{margin-top:14px}
 @media (max-width:820px){.cv{display:none}}
 .acct{margin-top:auto;border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:13px;color:var(--mu)}
 .acct strong{display:block;color:var(--tx);font-weight:500;font-size:14px}
@@ -442,6 +443,12 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
   <nav id="nav">
     <a href="#overview" data-v="overview"><i></i>Overview</a>
     <a href="#loop" data-v="loop" class="lp"><i></i>Loops<b id="navCount">0</b></a>
+    <div class="eh"><a href="#phone" data-v="phone"><i></i>Phone<b id="navMissed" hidden></b></a><button class="cv" data-g="ph" aria-expanded="true" aria-label="Collapse Phone">▾</button></div>
+    <div class="sub ph">
+      <a href="#calls" data-v="calls">Call list</a>
+      <a href="#ph-numbers" data-v="ph-numbers">Numbers</a>
+      <a href="#ph-campaigns" data-v="ph-campaigns">Tracking campaigns</a>
+    </div>
     <div class="grp">Engines</div>
     <div class="eh"><a href="#marketing" data-v="marketing" class="mk"><i></i>Marketing Engine</a><button class="cv" data-g="mk" aria-expanded="true" aria-label="Collapse Marketing Engine">▾</button></div>
     <div class="sub mk">
@@ -460,13 +467,6 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
       <a href="#fd-jobs" data-v="fd-jobs">Jobs</a>
       <a href="#fd-invoices" data-v="fd-invoices">Invoices</a>
       <a href="#fd-team" data-v="fd-team">Team</a>
-    </div>
-    <div class="grp">Work</div>
-    <div class="eh"><a href="#phone" data-v="phone"><i></i>Phone<b id="navMissed" hidden></b></a><button class="cv" data-g="ph" aria-expanded="true" aria-label="Collapse Phone">▾</button></div>
-    <div class="sub ph">
-      <a href="#calls" data-v="calls">Call list</a>
-      <a href="#ph-numbers" data-v="ph-numbers">Numbers</a>
-      <a href="#ph-campaigns" data-v="ph-campaigns">Tracking campaigns</a>
     </div>
     <div class="eh"><a href="#setup" data-v="settings"><i></i>Settings</a><button class="cv" data-g="se" aria-expanded="true" aria-label="Collapse Settings">▾</button></div>
     <div class="sub se">
