@@ -384,3 +384,9 @@ body.menu-open{overflow:hidden}
 .si-foot{margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center}.si-foot a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .si-note{margin:14px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:center;opacity:.8}
 .mobile-menu .nav-signin{display:flex!important;align-items:center;justify-content:center;font-size:15px}
+
+/* parent company */
+.owner{margin-top:26px}
+.owner span{display:block;margin-bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.owner img{display:block;width:144px;height:auto}
+.si-main .owner{display:flex;flex-direction:column;align-items:center}
