@@ -39,14 +39,14 @@ nav a.mk i{background:var(--cy)} nav a.fd i{background:var(--or)} nav a.lp i{bac
 nav a b{margin-left:auto;font:500 12px var(--mono);background:var(--or);color:#fff;border-radius:99px;padding:1px 8px}
 nav .sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 14px;padding-left:10px;border-left:1px solid var(--ln)}
 nav .sub a{min-height:36px;padding:7px 10px;font-size:14px}
-nav .sub.mk a.on{box-shadow:inset 2px 0 0 var(--cy)} nav .sub.fd a.on{box-shadow:inset 2px 0 0 var(--or)} nav .sub.ph a.on{box-shadow:inset 2px 0 0 var(--tx)}
+nav .sub.mk a.on{box-shadow:inset 2px 0 0 var(--cy)} nav .sub.fd a.on{box-shadow:inset 2px 0 0 var(--or)} nav .sub.ph a.on,nav .sub.se a.on{box-shadow:inset 2px 0 0 var(--tx)}
 aside{overflow-y:auto}
 .crumb{font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center}
 .crumb.mk{color:var(--cy)} .crumb.fd{color:var(--or)}
 .tabs{display:flex;flex-direction:row;flex-wrap:nowrap;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin-top:-6px}
 .tabs a{flex:none;padding:10px 14px;color:var(--mu);text-decoration:none;font-size:14px;border-bottom:2px solid transparent;min-height:44px}
 .tabs a:hover{color:var(--tx)} .tabs a.on{color:var(--tx)}
-.tabs.ph a.on{border-color:var(--tx)} .tabs.mk a.on{border-color:var(--cy)} .tabs.fd a.on{border-color:var(--or)}
+.tabs.ph a.on,.tabs.se a.on{border-color:var(--tx)} .tabs.mk a.on{border-color:var(--cy)} .tabs.fd a.on{border-color:var(--or)}
 .bar3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .rot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 150px 70px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px}
 .rot:last-child{border-bottom:0}
@@ -428,6 +428,10 @@ input[type=time]{color-scheme:dark}
 #phModal .fl select,.pc select{color:var(--tx)}
 @media (max-width:820px){nav .eh,nav .eh a{flex:none}}
 html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
+.ntb{table-layout:fixed}.ntb th:not(:first-child),.ntb td:not(:first-child){width:72px;text-align:center}
+.ntb tbody th{color:var(--mu);padding-top:18px;border:0;width:auto!important}.ntb td{padding:4px 10px}
+.ntb input{width:20px;height:20px;margin:12px;accent-color:var(--ok);cursor:pointer;vertical-align:middle}
+@media (max-width:600px){.ntb th:not(:first-child),.ntb td:not(:first-child){width:52px;padding-inline:0}.ntb td:first-child,.ntb th:first-child{padding-left:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -463,9 +467,14 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
       <a href="#calls" data-v="calls">Call list</a>
       <a href="#ph-numbers" data-v="ph-numbers">Numbers</a>
       <a href="#ph-campaigns" data-v="ph-campaigns">Tracking campaigns</a>
-      <a href="#ph-settings" data-v="ph-settings">Call settings</a>
     </div>
-    <a href="#setup" data-v="setup"><i></i>Connections and rules</a>
+    <div class="eh"><a href="#setup" data-v="settings"><i></i>Settings</a><button class="cv" data-g="se" aria-expanded="true" aria-label="Collapse Settings">▾</button></div>
+    <div class="sub se">
+      <a href="#ph-settings" data-v="ph-settings">Call settings</a>
+      <a href="#users" data-v="users">Users</a>
+      <a href="#notifications" data-v="notifications">Notifications</a>
+      <a href="#setup" data-v="setup">Connections and rules</a>
+    </div>
   </nav>
   <div class="acct"><strong>Summit Comfort Co.</strong>Sample company · Housecall Pro + GoHighLevel</div>
   <div class="acct" style="margin-top:auto;padding:14px 12px 6px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#97A1AE">
@@ -673,6 +682,10 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
   <section class="view" id="v-ph-campaigns"><div data-ph="campaigns"></div></section>
   <section class="view" id="v-ph-settings"><div data-ph="settings"></div></section>
   <section class="view" id="v-customer"><div data-ph="customer"></div></section>
+
+  <!-- USERS AND NOTIFICATIONS -->
+  <section class="view" id="v-users"><div id="usersBox"></div></section>
+  <section class="view" id="v-notifications"><div id="notesBox"></div></section>
 
   <!-- SETUP -->
   <section class="view" id="v-setup">
@@ -1103,14 +1116,14 @@ drawMk();
 
 /* Collapsible engine groups */
 const shut=new Set();try{JSON.parse(localStorage.getItem('ss-shut')||'[]').forEach(g=>shut.add(g))}catch(e){}
-function applyShut(){document.querySelectorAll('.cv').forEach(b=>{const g=b.dataset.g,c=shut.has(g);b.setAttribute('aria-expanded',!c);b.setAttribute('aria-label',(c?'Expand ':'Collapse ')+{mk:'Marketing Engine',fd:'Field Engine',ph:'Phone'}[g]);document.querySelector('nav .sub.'+g).classList.toggle('shut',c)})}
+function applyShut(){document.querySelectorAll('.cv').forEach(b=>{const g=b.dataset.g,c=shut.has(g);b.setAttribute('aria-expanded',!c);b.setAttribute('aria-label',(c?'Expand ':'Collapse ')+{mk:'Marketing Engine',fd:'Field Engine',ph:'Phone',se:'Settings'}[g]);document.querySelector('nav .sub.'+g).classList.toggle('shut',c)})}
 document.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{const g=b.dataset.g;shut.has(g)?shut.delete(g):shut.add(g);try{localStorage.setItem('ss-shut',JSON.stringify([...shut]))}catch(e){}applyShut()});
 applyShut();
 /* Routing */
-const TITLES={overview:'Overview',loop:'Loops',marketing:'Marketing Engine',field:'Field Engine',calls:'Call list',setup:'Connections and rules','mk-leads':'Leads','mk-calls':'Calls and tracking','mk-ads':'Ads','mk-reviews':'Reviews','mk-gbp':'GBP posts','mk-msg':'Text and email','fd-schedule':'Schedule','fd-customers':'Customers','fd-estimates':'Estimates','fd-jobs':'Jobs','fd-invoices':'Invoices','fd-team':'Team',phone:'Phone','ph-numbers':'Numbers','ph-campaigns':'Tracking campaigns','ph-settings':'Call settings',customer:'Customer'};
-const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team'],ph:['phone','calls','ph-numbers','ph-campaigns','ph-settings']};
-document.querySelectorAll('.view').forEach(sec=>{const v=sec.id.slice(2);const g=SUBS.mk.includes(v)?'mk':SUBS.fd.includes(v)?'fd':SUBS.ph.includes(v)?'ph':null;if(!g)return;const t=document.createElement('div');t.className='tabs '+g;t.setAttribute('role','navigation');t.setAttribute('aria-label',g==='ph'?'Phone tabs':'Engine tabs');t.innerHTML=SUBS[g].map(x=>`<a href="#${x}" class="${x===v?'on':''}">${x===SUBS[g][0]?g==='ph'?'Call log':'Overview':TITLES[x]}</a>`).join('');sec.prepend(t)});
-function route(){const h=location.hash.slice(1).split('/')[0],v=TITLES[h]?h:'overview';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='marketing'&&SUBS.mk.includes(v))||(a.dataset.v==='field'&&(SUBS.fd.includes(v)||v==='customer'))||(a.dataset.v==='phone'&&SUBS.ph.includes(v))));$('#title').innerHTML=(SUBS.mk.includes(v)&&v!=='marketing'?'<span class="crumb mk">Marketing Engine</span>':SUBS.fd.includes(v)&&v!=='field'?'<span class="crumb fd">Field Engine</span>':SUBS.ph.includes(v)&&v!=='phone'?'<span class="crumb">Phone</span>':'')+esc(TITLES[v]);render();scrollTo(0,0)}
+const TITLES={overview:'Overview',loop:'Loops',marketing:'Marketing Engine',field:'Field Engine',calls:'Call list',setup:'Connections and rules','mk-leads':'Leads','mk-calls':'Calls and tracking','mk-ads':'Ads','mk-reviews':'Reviews','mk-gbp':'GBP posts','mk-msg':'Text and email','fd-schedule':'Schedule','fd-customers':'Customers','fd-estimates':'Estimates','fd-jobs':'Jobs','fd-invoices':'Invoices','fd-team':'Team',phone:'Phone','ph-numbers':'Numbers','ph-campaigns':'Tracking campaigns','ph-settings':'Call settings',customer:'Customer',users:'Users',notifications:'Notifications'};
+const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team'],ph:['phone','calls','ph-numbers','ph-campaigns'],se:['ph-settings','users','notifications','setup']};
+document.querySelectorAll('.view').forEach(sec=>{const v=sec.id.slice(2);const g=SUBS.mk.includes(v)?'mk':SUBS.fd.includes(v)?'fd':SUBS.ph.includes(v)?'ph':SUBS.se.includes(v)?'se':null;if(!g)return;const t=document.createElement('div');t.className='tabs '+g;t.setAttribute('role','navigation');t.setAttribute('aria-label',{ph:'Phone tabs',se:'Settings tabs'}[g]||'Engine tabs');t.innerHTML=SUBS[g].map(x=>`<a href="#${x}" class="${x===v?'on':''}">${x===SUBS[g][0]&&g!=='se'?g==='ph'?'Call log':'Overview':TITLES[x]}</a>`).join('');sec.prepend(t)});
+function route(){const h=location.hash.slice(1).split('/')[0],v=TITLES[h]?h:'overview';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='marketing'&&SUBS.mk.includes(v))||(a.dataset.v==='field'&&(SUBS.fd.includes(v)||v==='customer'))||(a.dataset.v==='phone'&&SUBS.ph.includes(v))||(a.dataset.v==='settings'&&SUBS.se.includes(v))));$('#title').innerHTML=(SUBS.mk.includes(v)&&v!=='marketing'?'<span class="crumb mk">Marketing Engine</span>':SUBS.fd.includes(v)&&v!=='field'?'<span class="crumb fd">Field Engine</span>':SUBS.ph.includes(v)&&v!=='phone'?'<span class="crumb">Phone</span>':SUBS.se.includes(v)?'<span class="crumb">Settings</span>':'')+esc(TITLES[v]);render();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 }
 </script>
@@ -1596,6 +1609,52 @@ async function showCall(id){
 $('#phModal').addEventListener('click',e=>{if(e.target.closest('.who,.tel'))closeModal()},true);
 addEventListener('hashchange',()=>page());
 addEventListener('beforeunload',e=>{if(live.some(c=>c.state==='active'||c.state==='held'))e.preventDefault()});
+
+/* ---------- Settings: users and notifications (sample data, kept in this page only until a backend saves it) ---------- */
+const ROLES={Admin:'Everything, including users and settings',Office:'Customers, jobs, invoices and approvals',CSR:'Calls, bookings and customers','Field tech':'Their own jobs only'};
+let users=[['you','You','owner@summitcomfort.example','Admin','active','Now'],['karen','Karen Liu','karen@summitcomfort.example','Office','active','Today'],['jess','Jess Ortiz','jess@summitcomfort.example','CSR','active','Today'],['marco','Marco Diaz','marco@summitcomfort.example','CSR','active','Yesterday'],['luis','Luis Carrillo','luis@summitcomfort.example','Field tech','active','Today'],['dee','Dee Park','dee@summitcomfort.example','Field tech','invited','']].map(u=>({id:u[0],name:u[1],email:u[2],role:u[3],status:u[4],seen:u[5]}));
+const USt={active:['ok','Active'],invited:['wa','Invited'],off:['sd','Off']};
+function drawUsers(){
+  $('#usersBox').innerHTML=stack(`<div class="phead"><p class="note">${plural(users.filter(u=>u.status!=='off').length,'person').replace('persons','people')} with access or an invite</p><button class="btn go" data-u="new">Invite user</button></div>
+  <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last seen</th><th>Status</th><th></th></tr></thead><tbody>${users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.seen||'—')}</td><td>${st(...USt[u.status])}</td><td><button class="btn" data-u="${esc(u.id)}">Edit</button></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h3>Roles<a class="who" style="margin-left:auto;font-size:13px;font-weight:300" href="#fd-team">See every permission</a></h3><dl class="kv">${Object.keys(ROLES).map(r=>`<dt>${r}</dt><dd>${ROLES[r]}</dd>`).join('')}</dl></div><p class="note">Sample data</p>`);
+}
+function editUser(u){
+  const n=u||{name:'',email:'',role:'CSR'},self=u&&u.id==='you';
+  const extra=!u||self?'':`<button type="button" class="btn ${u.status==='off'?'':'no'}" data-toggle-user>${{active:'Turn off sign-in',invited:'Cancel invite',off:'Turn sign-in back on'}[u.status]}</button>`;
+  modal(form(u?u.name:'Invite user',`<div class="frm">${fl('name','Name',n.name,'autocomplete="off"')}${fl('email','Email',n.email,'type="email" autocomplete="off"')}</div><div class="opts">${Object.keys(ROLES).map(r=>`<label><input type="radio" name="role" value="${r}" ${r===n.role?'checked':''} ${self&&r!==n.role?'disabled':''}><span>${r}<small class="note" style="display:block">${ROLES[r]}</small></span></label>`).join('')}</div>${self?'<p class="note">You can\'t change your own role. Ask another admin.</p>':''}`,u?'Save':'Send invite',extra),async v=>{
+    const name=v.name.trim(),email=v.email.trim().toLowerCase();
+    need(name,'Enter a name');need(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),'Enter a full email address');need(!users.some(x=>x!==u&&x.email===email),'Someone already uses that email');
+    if(u)Object.assign(u,{name,email,role:v.role||u.role});else users.push({id:'u'+Date.now(),name,email,role:v.role,status:'invited',seen:''});
+    drawUsers();drawNotes();return u?name+' saved':'Invite ready for '+name+'. No email goes out from the sample app.'});
+  const b=$('#phBody [data-toggle-user]');
+  if(b)b.onclick=()=>{const was=u.status;if(was==='invited')users=users.filter(x=>x!==u);else u.status=was==='off'?'active':'off';closeModal();drawUsers();drawNotes();say(was==='invited'?'Invite canceled':u.name+(was==='off'?' can sign in again':' can no longer sign in'))};
+}
+$('#usersBox').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)editUser(b.dataset.u==='new'?null:byId(users,b.dataset.u))});
+
+/* event: id, label, then who gets it by default as [in app, email, text] */
+const NOTES=[['Phone',[['missed','Missed call',[1,0,1]],['vm','New voicemail',[1,1,0]]]],['Leads and reviews',[['lead','New lead',[1,0,1]],['wait','Lead waiting more than a day',[1,1,0]],['low','Low rating from a customer',[1,1,1]]]],['Loops',[['loop','A loop needs your approval',[1,1,0]]]],['Jobs and money',[['cancel','Job canceled',[1,0,0]],['won','Estimate approved',[1,1,0]],['late','Invoice overdue',[1,0,0]]]],['System',[['conn','A connection stopped working',[1,1,1]],['week','Weekly summary',[0,1,0]]]]];
+const CHN=['In app','Email','Text'],fresh=()=>({on:Object.fromEntries(NOTES.flatMap(g=>g[1]).map(n=>[n[0],[...n[2]]])),quiet:{on:true,from:'20:00',to:'07:00'}});
+const noteSaved={};let noteWho='you',noteDraft=null;
+const noteBase=()=>noteSaved[noteWho]=noteSaved[noteWho]||fresh(),noteDirty=()=>JSON.stringify(noteDraft)!==JSON.stringify(noteBase());
+function drawNotes(){
+  const list=users.filter(u=>u.status!=='off');if(!byId(list,noteWho)){noteWho='you';noteDraft=null}
+  if(!noteDraft)noteDraft=clone(noteBase());const d=noteDraft;
+  $('#notesBox').innerHTML=stack(`<div class="phead"><label class="fl">Notifications for<select id="noteWho">${list.map(u=>opt(u.id,u.name,noteWho)).join('')}</select></label><span></span></div>
+  <div class="card"><table class="ntb"><thead><tr><th>Tell me about</th>${CHN.map(c=>`<th>${c}</th>`).join('')}</tr></thead>${NOTES.map(([g,l])=>`<tbody><tr><th colspan="4" scope="rowgroup">${g}</th></tr>${l.map(n=>`<tr><td>${n[1]}</td>${CHN.map((c,i)=>`<td><input type="checkbox" data-n="${n[0]}" data-i="${i}" aria-label="${n[1]}, ${c}" ${d.on[n[0]][i]?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table></div>
+  <div class="card"><h3>Quiet hours</h3><div class="toggle"><span>Hold texts overnight<small>They arrive when quiet hours end. In app and email are not held.</small></span><input class="sw" type="checkbox" id="qOn" aria-label="Hold texts overnight" ${d.quiet.on?'checked':''}></div>${d.quiet.on?`<div class="frm" style="margin-top:12px"><label class="fl">From<input class="fld" type="time" id="qFrom" value="${d.quiet.from}"></label><label class="fl">To<input class="fld" type="time" id="qTo" value="${d.quiet.to}"></label></div>`:''}</div>
+  <p class="note">Sample data</p><div class="savebar" id="ntBar" ${noteDirty()?'':'hidden'}><span>Unsaved changes</span><button class="btn" data-nt="undo">Undo</button><button class="btn go" data-nt="save">Save</button></div>`);
+}
+$('#notesBox').addEventListener('change',e=>{
+  const t=e.target,bar=()=>$('#ntBar').hidden=!noteDirty();
+  if(t.id==='noteWho'){if(noteDirty()){t.value=noteWho;return say('Save or undo your changes first')}noteWho=t.value;noteDraft=null;drawNotes();$('#noteWho').focus()}
+  if(t.dataset.n){noteDraft.on[t.dataset.n][+t.dataset.i]=t.checked?1:0;bar()}
+  if(t.id==='qOn'){noteDraft.quiet.on=t.checked;const y=scrollY;drawNotes();scrollTo(0,y);$('#qOn').focus({preventScroll:true})}
+  if(t.id==='qFrom'||t.id==='qTo'){noteDraft.quiet[t.id==='qFrom'?'from':'to']=t.value;bar()}});
+$('#notesBox').addEventListener('click',e=>{const a=e.target.dataset.nt;if(!a)return;
+  if(a==='save'){if(noteDraft.quiet.on&&(!noteDraft.quiet.from||!noteDraft.quiet.to))return say('Quiet hours need a start and an end');noteSaved[noteWho]=noteDraft}
+  noteDraft=null;drawNotes();say(a==='save'?'Notifications saved':'Changes undone')});
+drawUsers();drawNotes();
 
 window.SandstormPhone={connect,emit,setDirectory(d){dir=d;page(['customer'])},call:startCall,openDialer,norm,fmt,telLink,custLink};
 
