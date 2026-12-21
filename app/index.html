@@ -39,7 +39,7 @@ nav a.mk i{background:var(--cy)} nav a.fd i{background:var(--or)} nav a.lp i{bac
 nav a b{margin-left:auto;font:500 12px var(--mono);background:var(--or);color:#fff;border-radius:99px;padding:1px 8px}
 nav .sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 14px;padding-left:10px;border-left:1px solid var(--ln)}
 nav .sub a{min-height:36px;padding:7px 10px;font-size:14px}
-nav .sub.mk a.on{box-shadow:inset 2px 0 0 var(--cy)} nav .sub.fd a.on{box-shadow:inset 2px 0 0 var(--or)}
+nav .sub.mk a.on{box-shadow:inset 2px 0 0 var(--cy)} nav .sub.fd a.on{box-shadow:inset 2px 0 0 var(--or)} nav .sub.ph a.on{box-shadow:inset 2px 0 0 var(--tx)}
 aside{overflow-y:auto}
 .crumb{font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center}
 .crumb.mk{color:var(--cy)} .crumb.fd{color:var(--or)}
@@ -450,7 +450,6 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
     </div>
     <div class="eh"><a href="#field" data-v="field" class="fd"><i></i>Field Engine</a><button class="cv" data-g="fd" aria-expanded="true" aria-label="Collapse Field Engine">▾</button></div>
     <div class="sub fd">
-      <a href="#calls" data-v="calls">Call list</a>
       <a href="#fd-schedule" data-v="fd-schedule">Schedule</a>
       <a href="#fd-customers" data-v="fd-customers">Customers</a>
       <a href="#fd-estimates" data-v="fd-estimates">Estimates</a>
@@ -459,7 +458,13 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
       <a href="#fd-team" data-v="fd-team">Team</a>
     </div>
     <div class="grp">Work</div>
-    <a href="#phone" data-v="phone"><i></i>Phone<b id="navMissed" hidden></b></a>
+    <div class="eh"><a href="#phone" data-v="phone"><i></i>Phone<b id="navMissed" hidden></b></a><button class="cv" data-g="ph" aria-expanded="true" aria-label="Collapse Phone">▾</button></div>
+    <div class="sub ph">
+      <a href="#calls" data-v="calls">Call list</a>
+      <a href="#ph-numbers" data-v="ph-numbers">Numbers</a>
+      <a href="#ph-campaigns" data-v="ph-campaigns">Tracking campaigns</a>
+      <a href="#ph-settings" data-v="ph-settings">Call settings</a>
+    </div>
     <a href="#setup" data-v="setup"><i></i>Connections and rules</a>
   </nav>
   <div class="acct"><strong>Summit Comfort Co.</strong>Sample company · Housecall Pro + GoHighLevel</div>
@@ -1098,13 +1103,13 @@ drawMk();
 
 /* Collapsible engine groups */
 const shut=new Set();try{JSON.parse(localStorage.getItem('ss-shut')||'[]').forEach(g=>shut.add(g))}catch(e){}
-function applyShut(){document.querySelectorAll('.cv').forEach(b=>{const g=b.dataset.g,c=shut.has(g);b.setAttribute('aria-expanded',!c);b.setAttribute('aria-label',(c?'Expand ':'Collapse ')+(g==='mk'?'Marketing':'Field')+' Engine');document.querySelector('nav .sub.'+g).classList.toggle('shut',c)})}
+function applyShut(){document.querySelectorAll('.cv').forEach(b=>{const g=b.dataset.g,c=shut.has(g);b.setAttribute('aria-expanded',!c);b.setAttribute('aria-label',(c?'Expand ':'Collapse ')+{mk:'Marketing Engine',fd:'Field Engine',ph:'Phone'}[g]);document.querySelector('nav .sub.'+g).classList.toggle('shut',c)})}
 document.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{const g=b.dataset.g;shut.has(g)?shut.delete(g):shut.add(g);try{localStorage.setItem('ss-shut',JSON.stringify([...shut]))}catch(e){}applyShut()});
 applyShut();
 /* Routing */
 const TITLES={overview:'Overview',loop:'Loops',marketing:'Marketing Engine',field:'Field Engine',calls:'Call list',setup:'Connections and rules','mk-leads':'Leads','mk-calls':'Calls and tracking','mk-ads':'Ads','mk-reviews':'Reviews','mk-gbp':'GBP posts','mk-msg':'Text and email','fd-schedule':'Schedule','fd-customers':'Customers','fd-estimates':'Estimates','fd-jobs':'Jobs','fd-invoices':'Invoices','fd-team':'Team',phone:'Phone','ph-numbers':'Numbers','ph-campaigns':'Tracking campaigns','ph-settings':'Call settings',customer:'Customer'};
-const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','calls','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team'],ph:['phone','ph-numbers','ph-campaigns','ph-settings']};
-document.querySelectorAll('.view').forEach(sec=>{const v=sec.id.slice(2);const g=SUBS.mk.includes(v)?'mk':SUBS.fd.includes(v)?'fd':SUBS.ph.includes(v)?'ph':null;if(!g)return;const t=document.createElement('div');t.className='tabs '+g;t.setAttribute('role','navigation');t.setAttribute('aria-label',g==='ph'?'Phone tabs':'Engine tabs');t.innerHTML=SUBS[g].map(x=>`<a href="#${x}" class="${x===v?'on':''}">${x===SUBS[g][0]?g==='ph'?'Calls':'Overview':TITLES[x]}</a>`).join('');sec.prepend(t)});
+const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team'],ph:['phone','calls','ph-numbers','ph-campaigns','ph-settings']};
+document.querySelectorAll('.view').forEach(sec=>{const v=sec.id.slice(2);const g=SUBS.mk.includes(v)?'mk':SUBS.fd.includes(v)?'fd':SUBS.ph.includes(v)?'ph':null;if(!g)return;const t=document.createElement('div');t.className='tabs '+g;t.setAttribute('role','navigation');t.setAttribute('aria-label',g==='ph'?'Phone tabs':'Engine tabs');t.innerHTML=SUBS[g].map(x=>`<a href="#${x}" class="${x===v?'on':''}">${x===SUBS[g][0]?g==='ph'?'Call log':'Overview':TITLES[x]}</a>`).join('');sec.prepend(t)});
 function route(){const h=location.hash.slice(1).split('/')[0],v=TITLES[h]?h:'overview';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='marketing'&&SUBS.mk.includes(v))||(a.dataset.v==='field'&&(SUBS.fd.includes(v)||v==='customer'))||(a.dataset.v==='phone'&&SUBS.ph.includes(v))));$('#title').innerHTML=(SUBS.mk.includes(v)&&v!=='marketing'?'<span class="crumb mk">Marketing Engine</span>':SUBS.fd.includes(v)&&v!=='field'?'<span class="crumb fd">Field Engine</span>':SUBS.ph.includes(v)&&v!=='phone'?'<span class="crumb">Phone</span>':'')+esc(TITLES[v]);render();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 }
