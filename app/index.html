@@ -6,7 +6,7 @@
 (function(){var k='sandstorm_session';if(!(sessionStorage.getItem(k)||localStorage.getItem(k)))location.replace('../signin.html');})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sandstorm system | Sandstorm Ai</title>
-<meta name="claude:search" content="A clickable app prototype for the Sandstorm Ai system. It has an approvals inbox for the research, write and schedule loop, Marketing Engine tabs for leads, calls, ads, reviews with listing rotation, Google Business Profile posts and text and email campaigns, Field Engine tabs for schedule, customers, estimates, jobs, invoices and team, a call list for booking, a phone with click to call, incoming call pop-ups, customer records, numbers, tracking campaigns and call settings, and a connections and rules page. Dark interface with cyan and orange accents, like a SaaS operations dashboard.">
+<meta name="claude:search" content="A clickable app prototype for the Sandstorm Ai system. It has an approvals inbox for the research, write and schedule loop, Marketing Engine tabs for leads, calls, ads, reviews with listing rotation, Google Business Profile posts and text and email campaigns, Field Engine tabs for schedule, customers, estimates, jobs, invoices and team, a call list for booking, a phone with click to call, incoming call pop-ups, customer records, numbers, tracking campaigns and call settings, and connections and rules pages. Dark interface with cyan and orange accents, like a SaaS operations dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -473,7 +473,8 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
       <a href="#ph-settings" data-v="ph-settings">Call settings</a>
       <a href="#users" data-v="users">Users</a>
       <a href="#notifications" data-v="notifications">Notifications</a>
-      <a href="#setup" data-v="setup">Connections and rules</a>
+      <a href="#setup" data-v="setup">Connections</a>
+      <a href="#rules" data-v="rules">Rules</a>
     </div>
   </nav>
   <div class="acct"><strong>Summit Comfort Co.</strong>Sample company · Housecall Pro + GoHighLevel</div>
@@ -564,7 +565,6 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
       <div class="card"><h3>Customers</h3><div class="custs" id="custs"></div></div>
       <div class="card"><h3 id="tlName">Timeline</h3><div class="tl" id="tl"></div></div>
     </div>
-    <div class="card"><h3>Data health</h3><div class="grid g4" id="dh"></div></div>
     <details class="defs"><summary>How these numbers are calculated</summary><p class="note">Work completed is invoice totals of jobs finished in the range. Collected is payments received, minus refunds. Paid revenue by source counts paid jobs within 12 months of the first lead. Sold is approved estimates. Book rate and lead to paid follow the leads that came in during the range. All numbers here are sample data.</p></details>
   </section>
 
@@ -690,6 +690,9 @@ html:not(.phone-on) .who[href="#ph-numbers"]{display:none}
   <!-- SETUP -->
   <section class="view" id="v-setup">
     <div class="conn" id="conn"></div>
+    <div class="card"><h3>Data health</h3><div class="grid g4" id="dh"></div></div>
+  </section>
+  <section class="view" id="v-rules">
     <div class="grid g2">
       <div class="card"><h3>Message rules</h3><div id="rules"></div></div>
       <div class="card"><h3>Who approves what</h3>
@@ -1120,8 +1123,8 @@ function applyShut(){document.querySelectorAll('.cv').forEach(b=>{const g=b.data
 document.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{const g=b.dataset.g;shut.has(g)?shut.delete(g):shut.add(g);try{localStorage.setItem('ss-shut',JSON.stringify([...shut]))}catch(e){}applyShut()});
 applyShut();
 /* Routing */
-const TITLES={overview:'Overview',loop:'Loops',marketing:'Marketing Engine',field:'Field Engine',calls:'Call list',setup:'Connections and rules','mk-leads':'Leads','mk-calls':'Calls and tracking','mk-ads':'Ads','mk-reviews':'Reviews','mk-gbp':'GBP posts','mk-msg':'Text and email','fd-schedule':'Schedule','fd-customers':'Customers','fd-estimates':'Estimates','fd-jobs':'Jobs','fd-invoices':'Invoices','fd-team':'Team',phone:'Phone','ph-numbers':'Numbers','ph-campaigns':'Tracking campaigns','ph-settings':'Call settings',customer:'Customer',users:'Users',notifications:'Notifications'};
-const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team'],ph:['phone','calls','ph-numbers','ph-campaigns'],se:['ph-settings','users','notifications','setup']};
+const TITLES={overview:'Overview',loop:'Loops',marketing:'Marketing Engine',field:'Field Engine',calls:'Call list',setup:'Connections',rules:'Rules','mk-leads':'Leads','mk-calls':'Calls and tracking','mk-ads':'Ads','mk-reviews':'Reviews','mk-gbp':'GBP posts','mk-msg':'Text and email','fd-schedule':'Schedule','fd-customers':'Customers','fd-estimates':'Estimates','fd-jobs':'Jobs','fd-invoices':'Invoices','fd-team':'Team',phone:'Phone','ph-numbers':'Numbers','ph-campaigns':'Tracking campaigns','ph-settings':'Call settings',customer:'Customer',users:'Users',notifications:'Notifications'};
+const SUBS={mk:['marketing','mk-leads','mk-calls','mk-ads','mk-reviews','mk-gbp','mk-msg'],fd:['field','fd-schedule','fd-customers','fd-estimates','fd-jobs','fd-invoices','fd-team'],ph:['phone','calls','ph-numbers','ph-campaigns'],se:['ph-settings','users','notifications','setup','rules']};
 document.querySelectorAll('.view').forEach(sec=>{const v=sec.id.slice(2);const g=SUBS.mk.includes(v)?'mk':SUBS.fd.includes(v)?'fd':SUBS.ph.includes(v)?'ph':SUBS.se.includes(v)?'se':null;if(!g)return;const t=document.createElement('div');t.className='tabs '+g;t.setAttribute('role','navigation');t.setAttribute('aria-label',{ph:'Phone tabs',se:'Settings tabs'}[g]||'Engine tabs');t.innerHTML=SUBS[g].map(x=>`<a href="#${x}" class="${x===v?'on':''}">${x===SUBS[g][0]&&g!=='se'?g==='ph'?'Call log':'Overview':TITLES[x]}</a>`).join('');sec.prepend(t)});
 function route(){const h=location.hash.slice(1).split('/')[0],v=TITLES[h]?h:'overview';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='marketing'&&SUBS.mk.includes(v))||(a.dataset.v==='field'&&(SUBS.fd.includes(v)||v==='customer'))||(a.dataset.v==='phone'&&SUBS.ph.includes(v))||(a.dataset.v==='settings'&&SUBS.se.includes(v))));$('#title').innerHTML=(SUBS.mk.includes(v)&&v!=='marketing'?'<span class="crumb mk">Marketing Engine</span>':SUBS.fd.includes(v)&&v!=='field'?'<span class="crumb fd">Field Engine</span>':SUBS.ph.includes(v)&&v!=='phone'?'<span class="crumb">Phone</span>':SUBS.se.includes(v)?'<span class="crumb">Settings</span>':'')+esc(TITLES[v]);render();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
