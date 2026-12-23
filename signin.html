@@ -30,21 +30,20 @@
     <form id="signinForm" class="si-form" novalidate>
       <label for="siEmail">Email</label>
       <input id="siEmail" type="email" name="email" autocomplete="username" placeholder="you@company.com" required>
-      <div class="si-row"><label for="siPass">Password</label><a class="si-forgot" href="get-started.html#contact">Forgot password?</a></div>
+      <div class="si-row"><label for="siPass">Password</label><a class="si-forgot" href="forgot-password.html">Forgot password?</a></div>
       <div class="si-pass">
-        <input id="siPass" type="password" name="password" autocomplete="current-password" placeholder="Your password" required minlength="6">
+        <input id="siPass" type="password" name="password" autocomplete="current-password" placeholder="Your password" required>
         <button type="button" class="si-show" aria-label="Show password" aria-pressed="false">Show</button>
       </div>
       <label class="si-check"><input type="checkbox" name="remember"> Keep me signed in</label>
       <button class="btn btn-primary si-submit" type="submit">Sign in</button>
       <p class="si-error" role="alert"></p>
     </form>
-    <p class="si-foot">New to Sandstorm? <a href="get-started.html#contact">Book an audit</a> to get access.</p>
-    <p class="si-note">Early access preview. The app shows sample data.</p>
+    <div class="si-alt"><span>Need an account?</span><a class="btn si-alt-btn" href="signup.html">Sign Up</a></div>
   </section>
   <div class="owner"><span>A company of</span><img src="assets/sandstorm-technologies-logo.svg" alt="Sandstorm Technologies" width="144" height="34"></div>
 </main>
 <script src="assets/site.js"></script>
-<script src="assets/signin.js"></script>
+<script src="assets/account.js"></script>
 </body>
 </html>

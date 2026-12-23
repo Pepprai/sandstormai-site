@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up | Sandstorm Ai</title>
+<meta name="description" content="Ask for a Sandstorm Ai account.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="assets/sandstorm-ai-logo-on-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="signin-page">
+<canvas id="sand" aria-hidden="true"></canvas>
+<header class="si-top">
+  <a class="nav-logo" href="index.html" aria-label="Sandstorm Ai home"><img src="assets/sandstorm-ai-logo-transparent-for-dark.svg" alt="Sandstorm Ai"></a>
+  <a class="si-back" href="index.html">← Back to site</a>
+</header>
+<main class="si-main">
+  <section class="si-card" aria-labelledby="siTitle">
+    <img class="si-mark" src="assets/sandstorm-ai-mark.svg" alt="" width="44" height="44">
+    <div class="si-eyebrow">Sandstorm system</div>
+    <h1 id="siTitle">Create an account</h1>
+    <p class="si-lead">Tell us who you are. Once your account is approved, we email you a link to set your password.</p>
+    <form id="signupForm" class="si-form" novalidate>
+      <label for="suName">Your name</label>
+      <input id="suName" type="text" name="name" autocomplete="name" maxlength="120" required>
+      <label for="suCompany">Company</label>
+      <input id="suCompany" type="text" name="company" autocomplete="organization" maxlength="120" required>
+      <label for="suEmail">Work email</label>
+      <input id="suEmail" type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+      <input class="si-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary si-submit" type="submit">Sign Up</button>
+      <p class="si-error" role="alert"></p>
+    </form>
+    <p class="si-foot">Already have an account? <a href="signin.html">Sign in</a></p>
+  </section>
+  <div class="owner"><span>A company of</span><img src="assets/sandstorm-technologies-logo.svg" alt="Sandstorm Technologies" width="144" height="34"></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/account.js"></script>
+</body>
+</html>
